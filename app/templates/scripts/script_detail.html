@@ -42,7 +42,7 @@
                         <h4 class="font-bold text-gray-800">Generated Manim Code:</h4>
                         <pre><code class="language-python">{{ scene.code }}</code></pre>
                     </div>
-                    
+
                     {% if scene.video_path %}
                         <div class="mb-4">
                             <video width="320" height="240" controls>
@@ -50,13 +50,22 @@
                                 Your browser does not support the video tag.
                             </video>
                         </div>
-                    {% else %}
+                    {% endif %}
+
+                    <div class="flex items-center space-x-2">
+                        {% if not scene.video_path %}
                         <form action="{{ url_for('main.generate_video', scene_id=scene.id) }}" method="POST">
                             <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                                 Generate Video
                             </button>
                         </form>
-                    {% endif %}
+                        {% endif %}
+                        <form action="{{ url_for('main.generate_code', scene_id=scene.id) }}" method="POST">
+                            <button type="submit" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded">
+                                Regenerate Code
+                            </button>
+                        </form>
+                    </div>
                 {% else %}
                     <form action="{{ url_for('main.generate_code', scene_id=scene.id) }}" method="POST">
                         <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">

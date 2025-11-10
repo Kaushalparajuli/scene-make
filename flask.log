@@ -1,22 +1,293 @@
  * Serving Flask app 'run.py'
  * Debug mode: on
-2025-11-10 05:27:16,072 INFO werkzeug MainThread : [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+2025-11-10 05:41:14,858 INFO werkzeug MainThread : [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
  * Running on http://127.0.0.1:9002
-2025-11-10 05:27:16,072 INFO werkzeug MainThread : [33mPress CTRL+C to quit[0m
-2025-11-10 05:27:16,142 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
-2025-11-10 05:27:18,024 WARNING werkzeug MainThread :  * Debugger is active!
-2025-11-10 05:27:18,044 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
-2025-11-10 05:27:30,217 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:30] "[32mGET /?monospaceUid=0 HTTP/1.1[0m" 302 -
-2025-11-10 05:27:30,379 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:30] "[32mGET /?monospaceUid=360683 HTTP/1.1[0m" 302 -
-2025-11-10 05:27:31,432 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:31] "GET /dashboard HTTP/1.1" 200 -
-2025-11-10 05:27:31,671 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:31] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 05:27:36,936 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:36] "[32mGET /logout HTTP/1.1[0m" 302 -
-2025-11-10 05:27:37,290 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:37] "GET /login HTTP/1.1" 200 -
-2025-11-10 05:27:37,539 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:37] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 05:27:42,141 INFO werkzeug Thread-17 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:42] "[32mPOST /login HTTP/1.1[0m" 302 -
-2025-11-10 05:27:42,311 INFO werkzeug Thread-18 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:42] "GET /dashboard HTTP/1.1" 200 -
-2025-11-10 05:27:42,508 INFO werkzeug Thread-19 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:42] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 05:27:44,728 INFO werkzeug Thread-20 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:44] "GET /scripts HTTP/1.1" 200 -
-2025-11-10 05:27:44,909 INFO werkzeug Thread-21 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:44] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 05:27:48,269 INFO werkzeug Thread-22 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:48] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 05:27:48,460 INFO werkzeug Thread-23 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:48] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:41:14,858 INFO werkzeug MainThread : [33mPress CTRL+C to quit[0m
+2025-11-10 05:41:14,867 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
+2025-11-10 05:41:16,335 WARNING werkzeug MainThread :  * Debugger is active!
+2025-11-10 05:41:16,343 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
+2025-11-10 05:41:16,563 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:16] "[32mGET /?monospaceUid=981281 HTTP/1.1[0m" 302 -
+2025-11-10 05:41:16,751 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:16] "GET /dashboard HTTP/1.1" 200 -
+2025-11-10 05:41:16,937 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:16] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:41:18,533 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:18] "GET /scripts HTTP/1.1" 200 -
+2025-11-10 05:41:18,733 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:18] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:41:20,726 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:20] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 05:41:21,252 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:21] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:41:24,368 INFO root Thread-17 (process_request_thread) : Running Manim for scene 1...
+2025-11-10 05:41:24,369 INFO root Thread-17 (process_request_thread) : File path: /tmp/tmpwwlkbbda/Scene1.py
+2025-11-10 05:41:26,617 ERROR root Thread-17 (process_request_thread) : Manim process failed for scene 1:
+2025-11-10 05:41:26,619 ERROR root Thread-17 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
+
+
+2025-11-10 05:41:26,619 ERROR root Thread-17 (process_request_thread) : STDERR: Traceback (most recent call last):
+  File "/home/user/scene-maker/.venv/bin/manim", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1462, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1383, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1850, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1246, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 814, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/commands.py", line 121, in render
+    for SceneClass in scene_classes_from_file(file):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 167, in scene_classes_from_file
+    module = get_module(file_path)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 67, in get_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/tmp/tmpwwlkbbda/Scene1.py", line 4
+    from manim import *
+    ^
+IndentationError: expected an indented block after function definition on line 3
+
+2025-11-10 05:41:26,622 INFO werkzeug Thread-17 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:26] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
+2025-11-10 05:41:26,811 INFO werkzeug Thread-18 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:26] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 05:41:27,002 INFO werkzeug Thread-19 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:27] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:42:32,500 INFO werkzeug Thread-1 :  * Detected change in '/home/user/scene-maker/app/routes.py', reloading
+2025-11-10 05:42:32,507 INFO werkzeug Thread-1 :  * Detected change in '/home/user/scene-maker/app/routes.py', reloading
+2025-11-10 05:42:33,706 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
+2025-11-10 05:42:35,283 WARNING werkzeug MainThread :  * Debugger is active!
+2025-11-10 05:42:35,290 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
+2025-11-10 06:02:59,601 INFO werkzeug Thread-9 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:02:59] "[32mGET /?monospaceUid=0 HTTP/1.1[0m" 302 -
+2025-11-10 06:02:59,943 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:02:59] "GET /dashboard HTTP/1.1" 200 -
+2025-11-10 06:03:00,027 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:00] "[32mGET /?monospaceUid=989175 HTTP/1.1[0m" 302 -
+2025-11-10 06:03:00,262 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:00] "GET /dashboard HTTP/1.1" 200 -
+2025-11-10 06:03:00,991 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:00] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:03,149 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:03] "GET /scripts HTTP/1.1" 200 -
+2025-11-10 06:03:03,388 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:03] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:04,551 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:04] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:03:04,770 INFO werkzeug Thread-17 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:04] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:07,890 INFO root Thread-18 (process_request_thread) : Running Manim for scene 1... File path: /tmp/tmpinepif_5/Scene1.py
+2025-11-10 06:03:13,403 ERROR root Thread-18 (process_request_thread) : Manim process failed for scene 1:
+2025-11-10 06:03:13,404 ERROR root Thread-18 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
+
+
+2025-11-10 06:03:13,405 ERROR root Thread-18 (process_request_thread) : STDERR: Traceback (most recent call last):
+  File "/home/user/scene-maker/.venv/bin/manim", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1462, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1383, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1850, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1246, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 814, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/commands.py", line 121, in render
+    for SceneClass in scene_classes_from_file(file):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 167, in scene_classes_from_file
+    module = get_module(file_path)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 67, in get_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/tmp/tmpinepif_5/Scene1.py", line 4
+    from manim import *
+    ^
+IndentationError: expected an indented block after function definition on line 3
+
+2025-11-10 06:03:13,417 INFO werkzeug Thread-18 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:13] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
+2025-11-10 06:03:13,592 INFO werkzeug Thread-19 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:13] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:03:13,791 INFO werkzeug Thread-20 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:13] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:35,622 INFO werkzeug Thread-21 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:35] "GET /syllabus HTTP/1.1" 200 -
+2025-11-10 06:03:35,809 INFO werkzeug Thread-22 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:35] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:36,475 INFO werkzeug Thread-23 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:36] "GET /scripts HTTP/1.1" 200 -
+2025-11-10 06:03:36,685 INFO werkzeug Thread-24 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:36] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:39,407 INFO werkzeug Thread-25 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:39] "[32mPOST /delete_script/1 HTTP/1.1[0m" 302 -
+2025-11-10 06:03:39,581 INFO werkzeug Thread-26 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:39] "GET /scripts HTTP/1.1" 200 -
+2025-11-10 06:03:39,779 INFO werkzeug Thread-27 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:39] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:41,025 INFO werkzeug Thread-28 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:41] "GET /add_script HTTP/1.1" 200 -
+2025-11-10 06:03:41,226 INFO werkzeug Thread-29 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:41] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:44,361 INFO werkzeug Thread-30 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:44] "GET /api/syllabus/10 HTTP/1.1" 200 -
+2025-11-10 06:03:45,564 INFO werkzeug Thread-31 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:45] "GET /api/syllabus/11 HTTP/1.1" 200 -
+2025-11-10 06:03:53,535 INFO root Thread-32 (process_request_thread) : AI Response: response:
+GenerateContentResponse(
+    done=True,
+    iterator=None,
+    result=protos.GenerateContentResponse({
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "```json\n[\n  {\n    \"scene_number\": 1,\n    \"scene_title\": \"Introduction to Multiple Angle Formulas\",\n    \"scene_description\": \"We'll begin by revisiting fundamental trigonometric identities. Then, we'll introduce the concept of multiple angle formulas and explain why they are useful, setting the stage for deriving specific identities.\"\n  },\n  {\n    \"scene_number\": 2,\n    \"scene_title\": \"Deriving the Double Angle Formula for Sine\",\n    \"scene_description\": \"This scene focuses on deriving the double angle formula for sine (sin(2\u03b8)) using the angle addition formula for sine. We'll work through the derivation step-by-step and look at an example application.\"\n  },\n  {\n    \"scene_number\": 3,\n    \"scene_title\": \"Deriving the Double Angle Formulas for Cosine\",\n    \"scene_description\": \"We'll explore the three forms of the double angle formula for cosine (cos(2\u03b8)). The derivation will use the angle addition formula for cosine and the Pythagorean identity. We'll also show how the different forms relate to each other.\"\n  },\n  {\n    \"scene_number\": 4,\n    \"scene_title\": \"Deriving the Double Angle Formula for Tangent\",\n    \"scene_description\": \"This scene covers the derivation of the double angle formula for tangent (tan(2\u03b8)) using the angle addition formula for tangent. We'll also discuss the conditions under which this formula is valid.\"\n  },\n  {\n    \"scene_number\": 5,\n    \"scene_title\": \"Applications of Double Angle Formulas (Part 1)\",\n    \"scene_description\": \"We'll work through practical examples that demonstrate how to use the double angle formulas to simplify trigonometric expressions and solve equations. This will include problems where we evaluate trigonometric functions of angles that are twice known angles.\"\n  },\n  {\n    \"scene_number\": 6,\n    \"scene_title\": \"Applications of Double Angle Formulas (Part 2)\",\n    \"scene_description\": \"Continuing with applications, this scene will feature more complex problems, potentially involving proving identities using double angle formulas or solving trigonometric equations where these formulas are key to finding the solution.\"\n  },\n  {\n    \"scene_number\": 7,\n    \"scene_title\": \"Introduction to Triple Angle Formulas\",\n    \"scene_description\": \"We'll transition to triple angle formulas by expressing sin(3\u03b8), cos(3\u03b8), and tan(3\u03b8) in terms of trigonometric functions of \u03b8. This will involve using double angle formulas in conjunction with angle addition formulas.\"\n  },\n  {\n    \"scene_number\": 8,\n    \"scene_title\": \"Deriving the Triple Angle Formula for Sine\",\n    \"scene_description\": \"A focused scene on deriving the triple angle formula for sine (sin(3\u03b8)). We'll break down sin(3\u03b8) into sin(2\u03b8 + \u03b8) and apply the appropriate addition and double angle formulas to arrive at the final form.\"\n  },\n  {\n    \"scene_number\": 9,\n    \"scene_title\": \"Deriving the Triple Angle Formula for Cosine\",\n    \"scene_description\": \"This scene will detail the derivation of the triple angle formula for cosine (cos(3\u03b8)). Similar to sine, we'll use sin(2\u03b8 + \u03b8) and the relevant identities to reach the desired expression.\"\n  },\n  {\n    \"scene_number\": 10,\n    \"scene_title\": \"Deriving the Triple Angle Formula for Tangent\",\n    \"scene_description\": \"We'll derive the triple angle formula for tangent (tan(3\u03b8)) by expanding tan(2\u03b8 + \u03b8) and substituting the tangent addition formula and the double angle formula for tangent.\"\n  },\n  {\n    \"scene_number\": 11,\n    \"scene_title\": \"Applications of Triple Angle Formulas\",\n    \"scene_description\": \"This scene will explore how triple angle formulas can be used to simplify expressions and solve specific trigonometric problems. We'll work through examples to illustrate their utility.\"\n  },\n  {\n    \"scene_number\": 12,\n    \"scene_title\": \"Higher Multiples and Generalization (Brief Overview)\",\n    \"scene_description\": \"A brief introduction to the possibility of deriving formulas for higher multiples (e.g., quadruple, quintuple angles). We'll discuss the general approach and the increasing complexity.\"\n  },\n  {\n    \"scene_number\": 13,\n    \"scene_title\": \"Review and Practice Problems\",\n    \"scene_description\": \"A comprehensive review of all multiple angle formulas covered (double and triple). This scene will be dedicated to working through a variety of practice problems that integrate concepts from different formulas.\"\n  },\n  {\n    \"scene_number\": 14,\n    \"scene_title\": \"Solving Trigonometric Equations with Multiple Angles\",\n    \"scene_description\": \"This scene focuses on advanced trigonometric equation solving techniques, specifically when the argument of the trigonometric function involves a multiple angle (e.g., sin(2x) = 1/2).\"\n  },\n  {\n    \"scene_number\": 15,\n    \"scene_title\": \"Proving Identities with Multiple Angle Formulas\",\n    \"scene_description\": \"This scene is dedicated to proving trigonometric identities that require the strategic application of double and triple angle formulas, along with other fundamental identities.\"\n  }\n]\n```"
+              }
+            ],
+            "role": "model"
+          },
+          "finish_reason": "STOP",
+          "index": 0
+        }
+      ],
+      "usage_metadata": {
+        "prompt_token_count": 63,
+        "candidates_token_count": 1212,
+        "total_token_count": 1275
+      },
+      "model_version": "gemini-2.5-flash-lite"
+    }),
+)
+2025-11-10 06:03:53,536 INFO root Thread-32 (process_request_thread) : AI Response Text: ```json
+[
+  {
+    "scene_number": 1,
+    "scene_title": "Introduction to Multiple Angle Formulas",
+    "scene_description": "We'll begin by revisiting fundamental trigonometric identities. Then, we'll introduce the concept of multiple angle formulas and explain why they are useful, setting the stage for deriving specific identities."
+  },
+  {
+    "scene_number": 2,
+    "scene_title": "Deriving the Double Angle Formula for Sine",
+    "scene_description": "This scene focuses on deriving the double angle formula for sine (sin(2θ)) using the angle addition formula for sine. We'll work through the derivation step-by-step and look at an example application."
+  },
+  {
+    "scene_number": 3,
+    "scene_title": "Deriving the Double Angle Formulas for Cosine",
+    "scene_description": "We'll explore the three forms of the double angle formula for cosine (cos(2θ)). The derivation will use the angle addition formula for cosine and the Pythagorean identity. We'll also show how the different forms relate to each other."
+  },
+  {
+    "scene_number": 4,
+    "scene_title": "Deriving the Double Angle Formula for Tangent",
+    "scene_description": "This scene covers the derivation of the double angle formula for tangent (tan(2θ)) using the angle addition formula for tangent. We'll also discuss the conditions under which this formula is valid."
+  },
+  {
+    "scene_number": 5,
+    "scene_title": "Applications of Double Angle Formulas (Part 1)",
+    "scene_description": "We'll work through practical examples that demonstrate how to use the double angle formulas to simplify trigonometric expressions and solve equations. This will include problems where we evaluate trigonometric functions of angles that are twice known angles."
+  },
+  {
+    "scene_number": 6,
+    "scene_title": "Applications of Double Angle Formulas (Part 2)",
+    "scene_description": "Continuing with applications, this scene will feature more complex problems, potentially involving proving identities using double angle formulas or solving trigonometric equations where these formulas are key to finding the solution."
+  },
+  {
+    "scene_number": 7,
+    "scene_title": "Introduction to Triple Angle Formulas",
+    "scene_description": "We'll transition to triple angle formulas by expressing sin(3θ), cos(3θ), and tan(3θ) in terms of trigonometric functions of θ. This will involve using double angle formulas in conjunction with angle addition formulas."
+  },
+  {
+    "scene_number": 8,
+    "scene_title": "Deriving the Triple Angle Formula for Sine",
+    "scene_description": "A focused scene on deriving the triple angle formula for sine (sin(3θ)). We'll break down sin(3θ) into sin(2θ + θ) and apply the appropriate addition and double angle formulas to arrive at the final form."
+  },
+  {
+    "scene_number": 9,
+    "scene_title": "Deriving the Triple Angle Formula for Cosine",
+    "scene_description": "This scene will detail the derivation of the triple angle formula for cosine (cos(3θ)). Similar to sine, we'll use sin(2θ + θ) and the relevant identities to reach the desired expression."
+  },
+  {
+    "scene_number": 10,
+    "scene_title": "Deriving the Triple Angle Formula for Tangent",
+    "scene_description": "We'll derive the triple angle formula for tangent (tan(3θ)) by expanding tan(2θ + θ) and substituting the tangent addition formula and the double angle formula for tangent."
+  },
+  {
+    "scene_number": 11,
+    "scene_title": "Applications of Triple Angle Formulas",
+    "scene_description": "This scene will explore how triple angle formulas can be used to simplify expressions and solve specific trigonometric problems. We'll work through examples to illustrate their utility."
+  },
+  {
+    "scene_number": 12,
+    "scene_title": "Higher Multiples and Generalization (Brief Overview)",
+    "scene_description": "A brief introduction to the possibility of deriving formulas for higher multiples (e.g., quadruple, quintuple angles). We'll discuss the general approach and the increasing complexity."
+  },
+  {
+    "scene_number": 13,
+    "scene_title": "Review and Practice Problems",
+    "scene_description": "A comprehensive review of all multiple angle formulas covered (double and triple). This scene will be dedicated to working through a variety of practice problems that integrate concepts from different formulas."
+  },
+  {
+    "scene_number": 14,
+    "scene_title": "Solving Trigonometric Equations with Multiple Angles",
+    "scene_description": "This scene focuses on advanced trigonometric equation solving techniques, specifically when the argument of the trigonometric function involves a multiple angle (e.g., sin(2x) = 1/2)."
+  },
+  {
+    "scene_number": 15,
+    "scene_title": "Proving Identities with Multiple Angle Formulas",
+    "scene_description": "This scene is dedicated to proving trigonometric identities that require the strategic application of double and triple angle formulas, along with other fundamental identities."
+  }
+]
+```
+2025-11-10 06:03:53,557 INFO werkzeug Thread-32 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:53] "[32mPOST /add_script HTTP/1.1[0m" 302 -
+2025-11-10 06:03:53,724 INFO werkzeug Thread-35 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:53] "GET /scripts HTTP/1.1" 200 -
+2025-11-10 06:03:53,907 INFO werkzeug Thread-36 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:53] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:03:55,570 INFO werkzeug Thread-37 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:55] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:03:55,782 INFO werkzeug Thread-38 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:55] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:04:00,396 INFO werkzeug Thread-39 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:00] "[32mPOST /generate_code/1 HTTP/1.1[0m" 302 -
+2025-11-10 06:04:00,580 INFO werkzeug Thread-41 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:00] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:04:00,796 INFO werkzeug Thread-42 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:00] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:04:04,461 INFO root Thread-43 (process_request_thread) : Running Manim for scene 1... File path: /tmp/tmpzckm9yo4/Scene1.py
+2025-11-10 06:04:07,321 ERROR root Thread-43 (process_request_thread) : Manim process failed for scene 1:
+2025-11-10 06:04:07,322 ERROR root Thread-43 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
+
+
+2025-11-10 06:04:07,334 ERROR root Thread-43 (process_request_thread) : STDERR: Traceback (most recent call last):
+  File "/home/user/scene-maker/.venv/bin/manim", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1462, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1383, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1850, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1246, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 814, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/commands.py", line 121, in render
+    for SceneClass in scene_classes_from_file(file):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 167, in scene_classes_from_file
+    module = get_module(file_path)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 67, in get_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/tmp/tmpzckm9yo4/Scene1.py", line 4
+    from manim import *
+    ^
+IndentationError: expected an indented block after function definition on line 3
+
+2025-11-10 06:04:07,347 INFO werkzeug Thread-43 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:07] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
+2025-11-10 06:04:07,551 INFO werkzeug Thread-44 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:07] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:04:07,770 INFO werkzeug Thread-45 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:07] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:06:12,919 INFO werkzeug Thread-1 :  * Detected change in '/home/user/scene-maker/app/static/videos/Scene1.py', reloading
+2025-11-10 06:06:15,876 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
+2025-11-10 06:06:21,747 WARNING werkzeug MainThread :  * Debugger is active!
+2025-11-10 06:06:21,754 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
+2025-11-10 06:12:03,529 INFO werkzeug Thread-9 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:12:03] "GET /script/1?monospaceUid=812884 HTTP/1.1" 200 -
+2025-11-10 06:12:03,710 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:12:03] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -

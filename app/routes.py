@@ -13,6 +13,8 @@ import json
 import subprocess
 import shutil
 import textwrap
+import tempfile
+import uuid
 
 load_dotenv()
 
@@ -283,7 +285,7 @@ def generate_code(scene_id):
 
     gemini_model = os.getenv("GEMINI_MODEL")
 
-    prompt = f"""Generate Manim code for the following scene description: '{scene.description}'. The code should be a single Python code block, ready to be executed. Don't include the ```python markdown wrapper."""
+    prompt = f'''Generate Manim code for the following scene description: '{scene.description}'. The code should be a single Python code block, ready to be executed. Do not include the ```python markdown wrapper.'''
 
     try:
         model = genai.GenerativeModel(gemini_model)
@@ -292,7 +294,12 @@ def generate_code(scene_id):
         if not response or not hasattr(response, 'text') or not response.text:
             raise Exception("AI response is empty or invalid.")
 
-        scene.code = response.text
+        # Clean the code by removing markdown and stripping whitespace
+        code = response.text
+        if '```python' in code:
+            code = code.split('```python')[1].split('```')[0]
+        
+        scene.code = code.strip()
         db.session.commit()
         flash('Code generated successfully!', 'success')
 
@@ -310,7 +317,8 @@ def generate_video(scene_id):
         flash('Please use the button on the script page to generate videos.', 'info')
         return redirect(url_for('main.script_detail', script_id=scene.script_id))
 
-    if not scene.code:
+    # Check if the code is empty or just whitespace
+    if not scene.code or not scene.code.strip():
         flash('Please generate the code for this scene first.', 'danger')
         return redirect(url_for('main.script_detail', script_id=scene.script_id))
 
@@ -318,77 +326,75 @@ def generate_video(scene_id):
     os.makedirs(video_dir, exist_ok=True)
 
     scene_name = f"Scene{scene.id}"
-    indented_code = textwrap.indent(scene.code, '    ')
-    manim_code = f"""from manim import * 
+    
+    with tempfile.TemporaryDirectory() as temp_dir:
+        file_path = os.path.join(temp_dir, f"{scene_name}.py")
+        
+        indented_code = textwrap.indent(scene.code, '    ')
+        manim_code = f'''from manim import *
 class {scene_name}(Scene):
     def construct(self):
 {indented_code}
-"""
+'''
 
-    file_path = os.path.join(video_dir, f"{scene_name}.py")
-    media_dir = os.path.join(video_dir, "media")
-
-    logging.info(f"Running Manim for scene {scene.id}...")
-    logging.info(f"File path: {file_path}")
-
-    try:
         with open(file_path, "w") as f:
             f.write(manim_code)
 
-        command = [
-            "manim",
-            "-ql",
-            file_path,
-            scene_name,
-        ]
-        
-        process = subprocess.run(
-            command, 
-            capture_output=True, 
-            text=True, 
-            timeout=120  # Add a timeout of 120 seconds
-        )
+        media_dir = os.path.join(temp_dir, "media")
 
-        if process.returncode != 0:
-            logging.error(f"Manim process failed for scene {scene.id}:")
-            logging.error(f"STDOUT: {process.stdout}")
-            logging.error(f"STDERR: {process.stderr}")
-            flash(f'Error generating video: {process.stderr}', 'danger')
-        else:
-            logging.info(f"Manim process completed successfully for scene {scene.id}.")
-            # Find the generated video file
-            for root, dirs, files in os.walk(media_dir):
-                for file in files:
-                    if file.endswith(".mp4") and file.startswith(scene_name):
-                        manim_video_path = os.path.join(root, file)
-                        final_video_path = os.path.join(video_dir, f'{scene_name}.mp4')
-                        shutil.move(manim_video_path, final_video_path)
+        logging.info(f"Running Manim for scene {scene.id}... File path: {file_path}")
 
-                        scene.video_path = os.path.join('videos', f'{scene_name}.mp4')
-                        db.session.commit()
-                        flash('Video generated successfully!', 'success')
-                        break
-                else:
-                    continue
-                break
+        try:
+            command = [
+                "manim",
+                "-ql",
+                "--media_dir",
+                media_dir,
+                file_path,
+                scene_name,
+            ]
+            
+            process = subprocess.run(
+                command, 
+                capture_output=True, 
+                text=True, 
+                timeout=120
+            )
+
+            if process.returncode != 0:
+                logging.error(f"Manim process failed for scene {scene.id}:")
+                logging.error(f"STDOUT: {process.stdout}")
+                logging.error(f"STDERR: {process.stderr}")
+                flash(f'Error generating video: {process.stderr}', 'danger')
             else:
-                flash('Generated video file not found.', 'danger')
+                logging.info(f"Manim process completed successfully for scene {scene.id}.")
+                video_found = False
+                for root, dirs, files in os.walk(media_dir):
+                    for file in files:
+                        if file.endswith(".mp4"):
+                            manim_video_path = os.path.join(root, file)
+                            unique_filename = f"{scene_name}_{uuid.uuid4().hex}.mp4"
+                            final_video_path = os.path.join(video_dir, unique_filename)
+                            shutil.move(manim_video_path, final_video_path)
 
-    except subprocess.TimeoutExpired:
-        logging.error(f"Manim process timed out for scene {scene.id}")
-        flash('Video generation timed out. Please check the logs for more details.', 'danger')
+                            scene.video_path = os.path.join('videos', unique_filename)
+                            db.session.commit()
+                            flash('Video generated successfully!', 'success')
+                            video_found = True
+                            break
+                    if video_found:
+                        break
+                
+                if not video_found:
+                    flash('Generated video file not found.', 'danger')
 
-    except Exception as e:
-        logging.error(f"An unexpected error occurred during video generation for scene {scene.id}: {e}")
-        flash(f'An unexpected error occurred: {e}', 'danger')
+        except subprocess.TimeoutExpired:
+            logging.error(f"Manim process timed out for scene {scene.id}")
+            flash('Video generation timed out. Please check the logs for more details.', 'danger')
 
-    finally:
-        # Cleanup
-        if os.path.exists(file_path):
-            os.remove(file_path)
-        if os.path.exists(media_dir):
-            shutil.rmtree(media_dir)
-        logging.info(f"Finished video generation process for scene {scene.id}.")
+        except Exception as e:
+            logging.error(f"An unexpected error occurred during video generation for scene {scene.id}: {e}")
+            flash(f'An unexpected error occurred: {e}', 'danger')
 
     return redirect(url_for('main.script_detail', script_id=scene.script_id))
 

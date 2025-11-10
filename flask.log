@@ -1,25 +1,22 @@
-python-dotenv could not parse statement starting at line 3
-python-dotenv could not parse statement starting at line 3
-python-dotenv could not parse statement starting at line 3
  * Serving Flask app 'run.py'
  * Debug mode: on
-[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+2025-11-10 05:27:16,072 INFO werkzeug MainThread : [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
  * Running on http://127.0.0.1:9002
-[33mPress CTRL+C to quit[0m
- * Restarting with stat
-python-dotenv could not parse statement starting at line 3
-python-dotenv could not parse statement starting at line 3
-python-dotenv could not parse statement starting at line 3
- * Debugger is active!
- * Debugger PIN: 902-377-637
-127.0.0.1 - - [10/Nov/2025 02:48:43] "[32mGET /?monospaceUid=484739 HTTP/1.1[0m" 302 -
-127.0.0.1 - - [10/Nov/2025 02:48:43] "GET /dashboard HTTP/1.1" 200 -
-127.0.0.1 - - [10/Nov/2025 02:48:43] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-127.0.0.1 - - [10/Nov/2025 02:48:46] "GET /scripts HTTP/1.1" 200 -
-127.0.0.1 - - [10/Nov/2025 02:48:46] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-127.0.0.1 - - [10/Nov/2025 02:48:47] "GET /add_script HTTP/1.1" 200 -
-127.0.0.1 - - [10/Nov/2025 02:48:47] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-127.0.0.1 - - [10/Nov/2025 02:48:49] "GET /api/syllabus/10 HTTP/1.1" 200 -
-127.0.0.1 - - [10/Nov/2025 02:48:50] "GET /api/syllabus/11 HTTP/1.1" 200 -
-127.0.0.1 - - [10/Nov/2025 02:48:52] "POST /add_script HTTP/1.1" 200 -
-127.0.0.1 - - [10/Nov/2025 02:48:53] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:27:16,072 INFO werkzeug MainThread : [33mPress CTRL+C to quit[0m
+2025-11-10 05:27:16,142 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
+2025-11-10 05:27:18,024 WARNING werkzeug MainThread :  * Debugger is active!
+2025-11-10 05:27:18,044 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
+2025-11-10 05:27:30,217 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:30] "[32mGET /?monospaceUid=0 HTTP/1.1[0m" 302 -
+2025-11-10 05:27:30,379 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:30] "[32mGET /?monospaceUid=360683 HTTP/1.1[0m" 302 -
+2025-11-10 05:27:31,432 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:31] "GET /dashboard HTTP/1.1" 200 -
+2025-11-10 05:27:31,671 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:31] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:27:36,936 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:36] "[32mGET /logout HTTP/1.1[0m" 302 -
+2025-11-10 05:27:37,290 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:37] "GET /login HTTP/1.1" 200 -
+2025-11-10 05:27:37,539 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:37] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:27:42,141 INFO werkzeug Thread-17 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:42] "[32mPOST /login HTTP/1.1[0m" 302 -
+2025-11-10 05:27:42,311 INFO werkzeug Thread-18 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:42] "GET /dashboard HTTP/1.1" 200 -
+2025-11-10 05:27:42,508 INFO werkzeug Thread-19 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:42] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:27:44,728 INFO werkzeug Thread-20 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:44] "GET /scripts HTTP/1.1" 200 -
+2025-11-10 05:27:44,909 INFO werkzeug Thread-21 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:44] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 05:27:48,269 INFO werkzeug Thread-22 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:48] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 05:27:48,460 INFO werkzeug Thread-23 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:27:48] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -

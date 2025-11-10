@@ -19,3 +19,12 @@ class Script(db.Model):
     description = db.Column(db.Text)
     syllabus_id = db.Column(db.Integer, db.ForeignKey('syllabus.id'))
     syllabus = db.relationship('Syllabus', backref='scripts')
+    scenes = db.relationship('Scene', backref='script', lazy=True, cascade="all, delete-orphan")
+
+class Scene(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(255), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    code = db.Column(db.Text)
+    video_path = db.Column(db.String(255))
+    script_id = db.Column(db.Integer, db.ForeignKey('script.id'), nullable=False)

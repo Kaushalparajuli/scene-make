@@ -1,18 +1,33 @@
+
 from flask import Blueprint, render_template, redirect, url_for, request, flash, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import login_user, logout_user, login_required, current_user
-from .models import User, Syllabus, Script
+from .models import User, Syllabus, Script, Scene
 from . import db
 from .forms import UserForm, SyllabusForm, ScriptForm
 import google.generativeai as genai
 import os
 from dotenv import load_dotenv
+import logging
+import json
+import subprocess
+import shutil
+import textwrap
 
 load_dotenv()
 
 main = Blueprint('main', __name__)
 
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+# Configure logging
+logging.basicConfig(filename='flask.log', level=logging.INFO, 
+                    format='%(asctime)s %(levelname)s %(name)s %(threadName)s : %(message)s')
+
+# Check for GEMINI_API_KEY
+gemini_api_key = os.getenv("GEMINI_API_KEY")
+if not gemini_api_key:
+    logging.error("GEMINI_API_KEY environment variable not set.")
+
+genai.configure(api_key=gemini_api_key)
 
 @main.route('/')
 def index():
@@ -168,6 +183,13 @@ def scripts():
     scripts = Script.query.all()
     return render_template('scripts/scripts.html', scripts=scripts, user=current_user)
 
+@main.route('/script/<int:script_id>')
+@login_required
+def script_detail(script_id):
+    script = Script.query.get_or_404(script_id)
+    return render_template('scripts/script_detail.html', script=script, user=current_user)
+
+
 @main.route('/add_script', methods=['GET', 'POST'])
 @login_required
 def add_script():
@@ -178,6 +200,13 @@ def add_script():
     form.chapter.choices = [(0, 'Select Chapter')]
 
     if request.method == 'POST':
+        gemini_api_key = os.getenv("GEMINI_API_KEY")
+        gemini_model = os.getenv("GEMINI_MODEL")
+
+        if not gemini_api_key or "YOUR_API_KEY" in gemini_api_key or not gemini_model:
+            flash('Please set your GEMINI_API_KEY and GEMINI_MODEL in the .env file.')
+            return render_template('scripts/script_form.html', form=form, title='Add Script', user=current_user)
+
         syllabus_id = form.chapter.data or form.unit.data or form.subject.data
         if not syllabus_id or syllabus_id == 0:
             flash('Please select a syllabus item.')
@@ -194,30 +223,174 @@ def add_script():
             path.insert(0, parent.name)
             parent = parent.parent
         
-        prompt = f'Generate a script title and description for the following syllabus path: {" -> ".join(path)}'
+        prompt = f'''Generate a script for the following syllabus path: {" -> ".join(path)}. The script should be in the format of a JSON array, where each object represents a scene. Each scene object must have the following keys: "scene_number", "scene_title", and "scene_description".'''
         try:
-            model = genai.GenerativeModel(os.getenv("GEMINI_MODEL"))
+            model = genai.GenerativeModel(gemini_model)
             response = model.generate_content(prompt)
-            response_text = response.text
             
-            # Validate the response
-            if 'Title:' not in response_text or 'Description:' not in response_text:
-                raise Exception("Invalid AI response format. Please try again.")
+            logging.info(f"AI Response: {response}")
 
-            title = response_text.split('\n')[0].replace('Title: ','').strip()
-            description = '\n'.join(response_text.split('\n')[1:]).replace('Description: ','').strip()
+            if not response or not hasattr(response, 'text') or not response.text:
+                logging.error("AI response is empty or invalid.")
+                raise Exception("AI response is empty or invalid. Please try again.")
+
+            response_text = response.text
+            logging.info(f"AI Response Text: {response_text}")
+
+            if '```json' in response_text:
+                response_text = response_text.split('```json')[1].split('```')[0]
+            
+            try:
+                scenes_data = json.loads(response_text)
+                if not isinstance(scenes_data, list) or not all("scene_number" in s and "scene_title" in s and "scene_description" in s for s in scenes_data):
+                     raise ValueError("Invalid scene format")
+            except (json.JSONDecodeError, ValueError) as e:
+                logging.warning(f"Invalid AI response format: {response_text}")
+                raise Exception(f"Invalid AI response format. Please try again. {e}")
+
+            title = syllabus.name
+            new_script = Script(title=title, syllabus_id=syllabus.id)
+            db.session.add(new_script)
+            db.session.flush() # Flush to get the ID for the new_script
+
+            for scene_data in scenes_data:
+                new_scene = Scene(
+                    title=scene_data['scene_title'],
+                    description=scene_data['scene_description'],
+                    script_id=new_script.id
+                )
+                db.session.add(new_scene)
+
+            db.session.commit()
+            return redirect(url_for('main.scripts'))
 
         except Exception as e:
+            db.session.rollback()
+            logging.error(f"Error generating script: {e}", exc_info=True)
             flash(f'Error generating script: {e}')
             return render_template('scripts/script_form.html', form=form, title='Add Script', user=current_user)
-
-        script = Script(title=title, description=description, syllabus_id=syllabus.id)
-        db.session.add(script)
-        db.session.commit()
-        return redirect(url_for('main.scripts'))
         
     return render_template('scripts/script_form.html', form=form, title='Add Script', user=current_user)
 
+
+@main.route('/generate_code/<int:scene_id>', methods=['GET', 'POST'])
+@login_required
+def generate_code(scene_id):
+    scene = Scene.query.get_or_404(scene_id)
+    if request.method == 'GET':
+        flash('Please use the button on the script page to generate code.', 'info')
+        return redirect(url_for('main.script_detail', script_id=scene.script_id))
+
+    gemini_model = os.getenv("GEMINI_MODEL")
+
+    prompt = f"""Generate Manim code for the following scene description: '{scene.description}'. The code should be a single Python code block, ready to be executed. Don't include the ```python markdown wrapper."""
+
+    try:
+        model = genai.GenerativeModel(gemini_model)
+        response = model.generate_content(prompt)
+
+        if not response or not hasattr(response, 'text') or not response.text:
+            raise Exception("AI response is empty or invalid.")
+
+        scene.code = response.text
+        db.session.commit()
+        flash('Code generated successfully!', 'success')
+
+    except Exception as e:
+        logging.error(f"Error generating code for scene {scene.id}: {e}", exc_info=True)
+        flash(f'Error generating code: {e}', 'danger')
+
+    return redirect(url_for('main.script_detail', script_id=scene.script_id))
+
+@main.route('/generate_video/<int:scene_id>', methods=['GET', 'POST'])
+@login_required
+def generate_video(scene_id):
+    scene = Scene.query.get_or_404(scene_id)
+    if request.method == 'GET':
+        flash('Please use the button on the script page to generate videos.', 'info')
+        return redirect(url_for('main.script_detail', script_id=scene.script_id))
+
+    if not scene.code:
+        flash('Please generate the code for this scene first.', 'danger')
+        return redirect(url_for('main.script_detail', script_id=scene.script_id))
+
+    video_dir = os.path.join(os.getcwd(), 'app', 'static', 'videos')
+    os.makedirs(video_dir, exist_ok=True)
+
+    scene_name = f"Scene{scene.id}"
+    indented_code = textwrap.indent(scene.code, '    ')
+    manim_code = f"""from manim import * 
+class {scene_name}(Scene):
+    def construct(self):
+{indented_code}
+"""
+
+    file_path = os.path.join(video_dir, f"{scene_name}.py")
+    media_dir = os.path.join(video_dir, "media")
+
+    logging.info(f"Running Manim for scene {scene.id}...")
+    logging.info(f"File path: {file_path}")
+
+    try:
+        with open(file_path, "w") as f:
+            f.write(manim_code)
+
+        command = [
+            "manim",
+            "-ql",
+            file_path,
+            scene_name,
+        ]
+        
+        process = subprocess.run(
+            command, 
+            capture_output=True, 
+            text=True, 
+            timeout=120  # Add a timeout of 120 seconds
+        )
+
+        if process.returncode != 0:
+            logging.error(f"Manim process failed for scene {scene.id}:")
+            logging.error(f"STDOUT: {process.stdout}")
+            logging.error(f"STDERR: {process.stderr}")
+            flash(f'Error generating video: {process.stderr}', 'danger')
+        else:
+            logging.info(f"Manim process completed successfully for scene {scene.id}.")
+            # Find the generated video file
+            for root, dirs, files in os.walk(media_dir):
+                for file in files:
+                    if file.endswith(".mp4") and file.startswith(scene_name):
+                        manim_video_path = os.path.join(root, file)
+                        final_video_path = os.path.join(video_dir, f'{scene_name}.mp4')
+                        shutil.move(manim_video_path, final_video_path)
+
+                        scene.video_path = os.path.join('videos', f'{scene_name}.mp4')
+                        db.session.commit()
+                        flash('Video generated successfully!', 'success')
+                        break
+                else:
+                    continue
+                break
+            else:
+                flash('Generated video file not found.', 'danger')
+
+    except subprocess.TimeoutExpired:
+        logging.error(f"Manim process timed out for scene {scene.id}")
+        flash('Video generation timed out. Please check the logs for more details.', 'danger')
+
+    except Exception as e:
+        logging.error(f"An unexpected error occurred during video generation for scene {scene.id}: {e}")
+        flash(f'An unexpected error occurred: {e}', 'danger')
+
+    finally:
+        # Cleanup
+        if os.path.exists(file_path):
+            os.remove(file_path)
+        if os.path.exists(media_dir):
+            shutil.rmtree(media_dir)
+        logging.info(f"Finished video generation process for scene {scene.id}.")
+
+    return redirect(url_for('main.script_detail', script_id=scene.script_id))
 
 @main.route('/edit_script/<int:script_id>', methods=['GET', 'POST'])
 @login_required
@@ -225,7 +398,6 @@ def edit_script(script_id):
     script = Script.query.get_or_404(script_id)
     form = ScriptForm(obj=script)
 
-    # Pre-populate the dropdowns
     subject_id, unit_id, chapter_id = 0, 0, 0
     if script.syllabus:
         if script.syllabus.parent and script.syllabus.parent.parent:

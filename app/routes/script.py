@@ -28,27 +28,37 @@ logging.basicConfig(filename='flask.log', level=logging.INFO,
 
 def _sanitize_and_validate_code(code: str) -> str:
     """Sanitizes and validates the AI-generated Python code."""
-    # Extract code from markdown blocks
-    code_match = re.search(r'```python\n(.*)```', code, re.DOTALL)
+    # A more robust regex to find python code in markdown blocks
+    code_match = re.search(r'```(?:python)?\s*\n(.*?)\n```', code, re.DOTALL)
     if code_match:
         code = code_match.group(1)
 
-    # Dedent the code first to handle pre-indented code from the AI
+    # Dedent the code once to handle indentation from the AI
     dedented_code = textwrap.dedent(code)
 
     # Remove import statements and construct method definition
     lines = []
     for line in dedented_code.split('\n'):
+        # Only include lines that are not boilerplate
         if not line.strip().startswith(('import', 'from', 'def construct')):
             lines.append(line)
-    cleaned_code = '\n'.join(lines)
-    cleaned_code = cleaned_code.strip()
+    
+    # Join the lines and strip leading/trailing whitespace
+    cleaned_code = '\n'.join(lines).strip()
 
-    # Validate syntax
+    # Skip validation if the code is empty
+    if not cleaned_code:
+        return cleaned_code
+
+    # For validation, wrap the code in a function to create a valid context
+    test_code = f"def test_construct():\n{textwrap.indent(cleaned_code, '    ')}"
+    
+    # Validate syntax in the proper context
     try:
-        ast.parse(cleaned_code)
+        ast.parse(test_code)
     except SyntaxError as e:
-        raise ValueError(f"Invalid Python syntax: {e}")
+        # Raise a more specific error if the code is invalid
+        raise ValueError(f"Invalid Python syntax in generated code: {e}")
 
     return cleaned_code
 

@@ -63,25 +63,25 @@
 
                     <div class="flex items-center space-x-2">
                         {% if not scene.video_path %}
-                        <form action="{{ url_for('main.generate_video', scene_id=scene.id) }}" method="POST">
+                        <form action="{{ url_for('script_bp.generate_video', scene_id=scene.id) }}" method="POST">
                             <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                                 Generate Video
                             </button>
                         </form>
                         {% endif %}
-                        <form action="{{ url_for('main.generate_code', scene_id=scene.id) }}" method="POST">
+                        <form action="{{ url_for('script_bp.generate_code', scene_id=scene.id) }}" method="POST">
                             <button type="submit" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded">
                                 Regenerate Code
                             </button>
                         </form>
-                        <form action="{{ url_for('main.remove_code', scene_id=scene.id) }}" method="POST">
+                        <form action="{{ url_for('script_bp.remove_code', scene_id=scene.id) }}" method="POST">
                             <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
                                 Remove Code
                             </button>
                         </form>
                     </div>
                 {% else %}
-                    <form action="{{ url_for('main.generate_code', scene_id=scene.id) }}" method="POST">
+                    <form action="{{ url_for('script_bp.generate_code', scene_id=scene.id) }}" method="POST">
                         <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
                             Generate Code
                         </button>
@@ -98,7 +98,7 @@
     {% endif %}
 
     <div class="mt-8">
-        <a href="{{ url_for('main.scripts') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+        <a href="{{ url_for('script_bp.scripts') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
             Back to Scripts
         </a>
     </div>

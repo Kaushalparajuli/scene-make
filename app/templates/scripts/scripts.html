@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block page_content %}
-    <a href="{{ url_for('main.add_script') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Create Script</a>
+    <a href="{{ url_for('script_bp.add_script') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Create Script</a>
     <div class="mt-8">
         <table class="min-w-full">
             <thead>
@@ -18,12 +18,12 @@
             <tbody>
                 {% for script in scripts %}
                     <tr>
-                        <td class="px-6 py-4 whitespace-no-wrap border-b border-gray-200"><a href="{{ url_for('main.script_detail', script_id=script.id) }}">{{ script.title }}</a></td>
+                        <td class="px-6 py-4 whitespace-no-wrap border-b border-gray-200"><a href="{{ url_for('script_bp.script_detail', script_id=script.id) }}">{{ script.title }}</a></td>
                         <td class="px-6 py-4 whitespace-no-wrap border-b border-gray-200">{{ script.syllabus.name }}</td>
                         <td class="px-6 py-4 whitespace-no-wrap text-right border-b border-gray-200">
-                            <a href="{{ url_for('main.script_detail', script_id=script.id) }}" class="text-green-600 hover:text-green-900 mr-4">View</a>
-                            <a href="{{ url_for('main.edit_script', script_id=script.id) }}" class="text-blue-600 hover:text-blue-900">Edit</a>
-                            <form action="{{ url_for('main.delete_script', script_id=script.id) }}" method="POST" class="inline-block">
+                            <a href="{{ url_for('script_bp.script_detail', script_id=script.id) }}" class="text-green-600 hover:text-green-900 mr-4">View</a>
+                            <a href="{{ url_for('script_bp.edit_script', script_id=script.id) }}" class="text-blue-600 hover:text-blue-900">Edit</a>
+                            <form action="{{ url_for('script_bp.delete_script', script_id=script.id) }}" method="POST" class="inline-block">
                                 <button type="submit" class="text-red-600 hover:text-red-900 ml-4">Delete</button>
                             </form>
                         </td>

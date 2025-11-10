@@ -1,183 +1,59 @@
  * Serving Flask app 'run.py'
  * Debug mode: on
-2025-11-10 06:43:44,956 INFO werkzeug MainThread : [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
- * Running on http://127.0.0.1:9002
-2025-11-10 06:43:44,957 INFO werkzeug MainThread : [33mPress CTRL+C to quit[0m
-2025-11-10 06:43:45,000 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
-2025-11-10 06:43:46,179 WARNING werkzeug MainThread :  * Debugger is active!
-2025-11-10 06:43:46,211 INFO werkzeug MainThread :  * Debugger PIN: 154-979-520
-2025-11-10 06:46:06,911 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:06] "[32mGET /?monospaceUid=0 HTTP/1.1[0m" 302 -
-2025-11-10 06:46:07,143 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:07] "GET /dashboard HTTP/1.1" 200 -
-2025-11-10 06:46:07,331 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:07] "[32mGET /?monospaceUid=265574 HTTP/1.1[0m" 302 -
-2025-11-10 06:46:07,540 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:07] "GET /dashboard HTTP/1.1" 200 -
-2025-11-10 06:46:07,747 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:07] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:46:15,244 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:15] "GET /scripts HTTP/1.1" 200 -
-2025-11-10 06:46:15,400 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:15] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:46:17,838 INFO werkzeug Thread-17 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:17] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 06:46:18,040 INFO werkzeug Thread-18 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:18] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:46:38,015 INFO root Thread-19 (process_request_thread) : Writing Manim code to /tmp/tmpaljpno4z/Scene2.py:
-from manim import *
-class Scene2(Scene):
-    def construct(self):
-    from manim import *
-
-    class DoubleAngleSine(Scene):
-        def construct(self):
-            # Title
-            title = Tex("Deriving the Double Angle Formula for Sine: $\sin(2\theta)$", font_size=48)
-            self.play(Write(title))
-            self.wait(1)
-            self.play(title.animate.to_edge(UP))
-
-            # Angle Addition Formula for Sine
-            angle_addition_title = Tex("Starting with the Angle Addition Formula for Sine:", font_size=36).next_to(title, DOWN, buff=0.5)
-            angle_addition_formula = MathTex(
-                r"\sin(\alpha + \beta) = \sin(\alpha)\cos(\beta) + \cos(\alpha)\sin(\beta)",
-                font_size=48
-            ).next_to(angle_addition_title, DOWN, buff=0.5)
-            self.play(Write(angle_addition_title))
-            self.play(Write(angle_addition_formula))
-            self.wait(2)
-
-            # Setting alpha and beta to theta
-            explanation_step1 = Tex("Let $\alpha = \theta$ and $\beta = \theta$", font_size=36).next_to(angle_addition_formula, DOWN, buff=0.7)
-            self.play(Write(explanation_step1))
-            self.wait(1)
-
-            # Applying the substitution
-            substitution_formula = MathTex(
-                r"\sin(\theta + \theta) = \sin(\theta)\cos(\theta) + \cos(\theta)\sin(\theta)",
-                font_size=48
-            ).next_to(explanation_step1, DOWN, buff=0.5)
-            self.play(TransformMatchingTex(angle_addition_formula, substitution_formula, key_map={"\alpha": "\\theta", "\beta": "\\theta"}))
-            self.wait(2)
-
-            # Simplifying the left side
-            simplified_left = MathTex(
-                r"\sin(2\theta) = \sin(\theta)\cos(\theta) + \cos(\theta)\sin(\theta)",
-                font_size=48
-            ).next_to(substitution_formula, DOWN, buff=0.5)
-            self.play(TransformMatchingTex(substitution_formula, simplified_left))
-            self.wait(1)
-
-            # Simplifying the right side
-            double_angle_formula = MathTex(
-                r"\sin(2\theta) = 2\sin(\theta)\cos(\theta)",
-                font_size=48
-            ).next_to(simplified_left, DOWN, buff=0.5)
-            self.play(TransformMatchingTex(simplified_left, double_angle_formula, key_map={"\sin(\theta)\cos(\theta) + \cos(\theta)\sin(\theta)": "2\sin(\theta)\cos(\theta)"}))
-            self.wait(2)
-
-            # Moving the formula
-            final_formula = double_angle_formula.copy().scale(1.2).move_to(ORIGIN)
-            self.play(
-                FadeOut(title),
-                FadeOut(angle_addition_title),
-                FadeOut(explanation_step1),
-                final_formula.animate.move_to(ORIGIN).scale(1.2)
-            )
-            self.wait(1)
-
-            # Example application title
-            example_title = Tex("Example Application:", font_size=36).next_to(final_formula, DOWN, buff=1.5)
-            self.play(Write(example_title))
-            self.wait(1)
-
-            # Example: sin(60 degrees)
-            example_problem = MathTex(
-                r"Find the value of $\sin(60^\circ)$",
-                font_size=40
-            ).next_to(example_title, DOWN, buff=0.5)
-            self.play(Write(example_problem))
-            self.wait(1)
-
-            # Applying the formula
-            application_step1 = MathTex(
-                r"\text{Let } 2\theta = 60^\circ \implies \theta = 30^\circ",
-                font_size=40
-            ).next_to(example_problem, DOWN, buff=0.5)
-            self.play(Write(application_step1))
-            self.wait(1)
-
-            application_step2 = MathTex(
-                r"\sin(60^\circ) = \sin(2 \times 30^\circ)",
-                font_size=40
-            ).next_to(application_step1, DOWN, buff=0.5)
-            self.play(Write(application_step2))
-            self.wait(1)
-
-            application_step3 = MathTex(
-                r"\sin(60^\circ) = 2\sin(30^\circ)\cos(30^\circ)",
-                font_size=40
-            ).next_to(application_step2, DOWN, buff=0.5)
-            self.play(Write(application_step3))
-            self.wait(1)
-
-            # Known values of sin(30) and cos(30)
-            known_values = MathTex(
-                r"\sin(30^\circ) = \frac{1}{2}, \quad \cos(30^\circ) = \frac{\sqrt{3}}{2}",
-                font_size=40
-            ).next_to(application_step3, DOWN, buff=0.5)
-            self.play(Write(known_values))
-            self.wait(1)
-
-            # Final calculation
-            final_calculation = MathTex(
-                r"\sin(60^\circ) = 2 \left(\frac{1}{2}\right) \left(\frac{\sqrt{3}}{2}\right)",
-                font_size=40
-            ).next_to(known_values, DOWN, buff=0.5)
-            self.play(Write(final_calculation))
-            self.wait(1)
-
-            result = MathTex(
-                r"\sin(60^\circ) = \frac{\sqrt{3}}{2}",
-                font_size=48,
-                color=GREEN
-            ).next_to(final_calculation, DOWN, buff=0.5)
-            self.play(Write(result))
-            self.wait(3)
-
-2025-11-10 06:46:38,016 INFO root Thread-19 (process_request_thread) : Running Manim for scene 2... File path: /tmp/tmpaljpno4z/Scene2.py
-2025-11-10 06:46:49,150 ERROR root Thread-19 (process_request_thread) : Manim process failed for scene 2:
-2025-11-10 06:46:49,157 ERROR root Thread-19 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
-
-
-2025-11-10 06:46:49,157 ERROR root Thread-19 (process_request_thread) : STDERR: Traceback (most recent call last):
-  File "/home/user/scene-maker/.venv/bin/manim", line 8, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1462, in __call__
-    return self.main(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1383, in main
-    rv = self.invoke(ctx)
-         ^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1850, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1246, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 814, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/commands.py", line 121, in render
-    for SceneClass in scene_classes_from_file(file):
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 167, in scene_classes_from_file
-    module = get_module(file_path)
-             ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 67, in get_module
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/tmpaljpno4z/Scene2.py", line 4
-    from manim import *
-    ^
-IndentationError: expected an indented block after function definition on line 3
-
-2025-11-10 06:46:49,162 INFO werkzeug Thread-19 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:49] "[32mPOST /generate_video/2 HTTP/1.1[0m" 302 -
-2025-11-10 06:46:49,357 INFO werkzeug Thread-20 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:49] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 06:46:49,555 INFO werkzeug Thread-21 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:46:49] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+Traceback (most recent call last):
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask_login/utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/app/routes/script.py", line 59, in scripts
+    return render_template('scripts/scripts.html', scripts=scripts, user=current_user)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/templating.py", line 150, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/templating.py", line 131, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "/home/user/scene-maker/app/templates/scripts/scripts.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "/home/user/scene-maker/app/templates/base.html", line 52, in top-level template code
+    {% block page_content %}{% endblock %}
+  File "/home/user/scene-maker/app/templates/scripts/scripts.html", line 8, in block 'page_content'
+    <a href="{{ url_for('main.add_script') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Create Script</a>
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/flask/app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/werkzeug/routing/map.py", line 924, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'main.add_script'. Did you mean 'script_bp.add_script' instead?
+ -
+2025-11-10 09:17:59,995 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 09:17:59] "GET /dashboard HTTP/1.1" 200 -
+2025-11-10 09:18:00,181 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 09:18:00] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 09:18:05,178 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 09:18:05] "[35m[1mGET /scripts HTTP/1.1[0m" 500 -
+2025-11-10 09:18:05,357 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 09:18:05] "[36mGET /scripts?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-11-10 09:18:05,363 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 09:18:05] "[36mGET /scripts?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-11-10 09:18:05,589 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 09:18:05] "GET /scripts?__debugger__=yes&cmd=resource&f=console.png&s=B2yGJlt8jQYjTu79ylRM HTTP/1.1" 200 -

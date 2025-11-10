@@ -13,10 +13,10 @@
         <div class="w-64 bg-gray-800 text-white">
             <div class="p-4 text-2xl font-bold">Scene Maker</div>
             <nav class="mt-10">
-                <a href="{{ url_for('main.dashboard') }}" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">Dashboard</a>
-                <a href="{{ url_for('main.users') }}" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">Users</a>
-                <a href="{{ url_for('main.syllabus') }}" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">Syllabus</a>
-                <a href="{{ url_for('main.scripts') }}" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">Scripts</a>
+                <a href="{{ url_for('main_bp.dashboard') }}" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">Dashboard</a>
+                <a href="{{ url_for('user_bp.users') }}" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">Users</a>
+                <a href="{{ url_for('syllabus_bp.syllabus') }}" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">Syllabus</a>
+                <a href="{{ url_for('script_bp.scripts') }}" class="block py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700">Scripts</a>
             </nav>
         </div>
 
@@ -28,8 +28,8 @@
                     <div class="flex justify-between items-center py-4 px-6">
                         <h1 class="text-xl font-semibold">{% block page_title %}{% endblock %}</h1>
                         <div class="flex items-center">
-                            <span class="text-gray-700 mr-4">Welcome, {{ current_user.username }}</span>
-                            <a href="{{ url_for('main.logout') }}" class="text-blue-500 hover:text-blue-700">Logout</a>
+                            <span class="text-gray-700 mr-4">Welcome, {{ user.username }}</span>
+                            <a href="{{ url_for('auth_bp.logout') }}" class="text-blue-500 hover:text-blue-700">Logout</a>
                         </div>
                     </div>
                 </div>

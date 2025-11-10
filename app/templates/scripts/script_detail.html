@@ -5,6 +5,9 @@
 {% endblock %}
 
 {% block page_content %}
+    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
     <h1 class="text-2xl font-bold mb-4">{{ script.title }}</h1>
     <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
         <div class="mb-4">
@@ -38,9 +41,15 @@
                 <p class="text-gray-700 mb-4">{{ scene.description }}</p>
 
                 {% if scene.code %}
-                    <div class="bg-gray-100 p-4 rounded mb-4">
-                        <h4 class="font-bold text-gray-800">Generated Manim Code:</h4>
-                        <pre><code class="language-python">{{ scene.code }}</code></pre>
+                    <div x-data="{ open: false }" class="mb-4">
+                        <button @click="open = !open" class="flex items-center justify-between w-full px-4 py-2 text-left text-gray-800 bg-gray-200 rounded-t-lg hover:bg-gray-300 focus:outline-none">
+                            <h4 class="font-bold">View Generated Manim Code</h4>
+                            <span x-show="!open"><i class="fas fa-chevron-down"></i></span>
+                            <span x-show="open" style="display: none;"><i class="fas fa-chevron-up"></i></span>
+                        </button>
+                        <div x-show="open" style="display: none;" class="bg-gray-100 p-4 rounded-b-lg">
+                            <pre><code class="language-python">{{ scene.code }}</code></pre>
+                        </div>
                     </div>
 
                     {% if scene.video_path %}
@@ -63,6 +72,11 @@
                         <form action="{{ url_for('main.generate_code', scene_id=scene.id) }}" method="POST">
                             <button type="submit" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded">
                                 Regenerate Code
+                            </button>
+                        </form>
+                        <form action="{{ url_for('main.remove_code', scene_id=scene.id) }}" method="POST">
+                            <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                                Remove Code
                             </button>
                         </form>
                     </div>

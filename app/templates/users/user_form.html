@@ -15,12 +15,12 @@
             </div>
 
             <nav class="mt-10">
-                <a class="flex items-center mt-4 py-2 px-6 text-gray-100 hover:bg-blue-700 {% if request.path == url_for('main.dashboard') %}bg-blue-700{% endif %}" href="{{ url_for('main.dashboard') }}">
+                <a class="flex items-center mt-4 py-2 px-6 text-gray-100 hover:bg-blue-700 {% if request.path == url_for('main_bp.dashboard') %}bg-blue-700{% endif %}" href="{{ url_for('main_bp.dashboard') }}">
                     <i class="fas fa-tachometer-alt"></i>
                     <span class="mx-3">Dashboard</span>
                 </a>
 
-                <a class="flex items-center mt-4 py-2 px-6 text-gray-100 hover:bg-blue-700 {% if request.path == url_for('main.users') %}bg-blue-700{% endif %}" href="{{ url_for('main.users') }}">
+                <a class="flex items-center mt-4 py-2 px-6 text-gray-100 hover:bg-blue-700 {% if request.path == url_for('user_bp.users') %}bg-blue-700{% endif %}" href="{{ url_for('user_bp.users') }}">
                     <i class="fas fa-users"></i>
                     <span class="mx-3">Users</span>
                 </a>
@@ -39,7 +39,7 @@
 
                 <div class="flex items-center">
                     <span class="mr-4">Welcome, {{ current_user.username }}</span>
-                    <a href="{{ url_for('main.logout') }}" class="text-blue-500 hover:underline">Logout</a>
+                    <a href="{{ url_for('auth_bp.logout') }}" class="text-blue-500 hover:underline">Logout</a>
                 </div>
             </header>
 

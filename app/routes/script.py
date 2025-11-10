@@ -1,10 +1,9 @@
 
 from flask import Blueprint, render_template, redirect, url_for, request, flash, jsonify
-from werkzeug.security import generate_password_hash, check_password_hash
-from flask_login import login_user, logout_user, login_required, current_user
-from .models import User, Syllabus, Script, Scene
-from . import db
-from .forms import UserForm, SyllabusForm, ScriptForm
+from flask_login import login_required, current_user
+from ..models import Script, Scene, Syllabus
+from .. import db
+from ..forms import ScriptForm
 import google.generativeai as genai
 import os
 from dotenv import load_dotenv
@@ -15,184 +14,58 @@ import shutil
 import textwrap
 import tempfile
 import uuid
+import ast
+import re
+import glob
 
 load_dotenv()
 
-main = Blueprint('main', __name__)
+script_bp = Blueprint('script_bp', __name__)
 
 # Configure logging
 logging.basicConfig(filename='flask.log', level=logging.INFO, 
                     format='%(asctime)s %(levelname)s %(name)s %(threadName)s : %(message)s')
 
-# Check for GEMINI_API_KEY
-gemini_api_key = os.getenv("GEMINI_API_KEY")
-if not gemini_api_key:
-    logging.error("GEMINI_API_KEY environment variable not set.")
+def _sanitize_and_validate_code(code: str) -> str:
+    """Sanitizes and validates the AI-generated Python code."""
+    # Extract code from markdown blocks
+    code_match = re.search(r'```python\n(.*)```', code, re.DOTALL)
+    if code_match:
+        code = code_match.group(1)
 
-genai.configure(api_key=gemini_api_key)
+    # Dedent the code first to handle pre-indented code from the AI
+    dedented_code = textwrap.dedent(code)
 
-@main.route('/')
-def index():
-    if current_user.is_authenticated:
-        return redirect(url_for('main.dashboard'))
-    return render_template('index.html')
+    # Remove import statements and construct method definition
+    lines = []
+    for line in dedented_code.split('\n'):
+        if not line.strip().startswith(('import', 'from', 'def construct')):
+            lines.append(line)
+    cleaned_code = '\n'.join(lines)
+    cleaned_code = cleaned_code.strip()
 
-@main.route('/login', methods=['GET', 'POST'])
-def login():
-    if current_user.is_authenticated:
-        return redirect(url_for('main.dashboard'))
-    if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-        remember = True if request.form.get('remember') else False
-        user = User.query.filter_by(username=username).first()
-        if user and check_password_hash(user.password, password):
-            login_user(user, remember=remember)
-            next_page = request.form.get('next')
-            if next_page:
-                return redirect(next_page)
-            return redirect(url_for('main.dashboard'))
-        else:
-            flash('Invalid username or password')
-    return render_template('login.html')
+    # Validate syntax
+    try:
+        ast.parse(cleaned_code)
+    except SyntaxError as e:
+        raise ValueError(f"Invalid Python syntax: {e}")
 
-@main.route('/register', methods=['GET', 'POST'])
-def register():
-    if current_user.is_authenticated:
-        return redirect(url_for('main.dashboard'))
-    if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-        
-        if not username or not password:
-            flash('Username and password are required.')
-            return redirect(url_for('main.register'))
+    return cleaned_code
 
-        user = User.query.filter_by(username=username).first()
-        if user:
-            flash('Username already exists')
-            return redirect(url_for('main.register'))
-
-        new_user = User(username=username, password=generate_password_hash(password, method='pbkdf2:sha256'))
-        db.session.add(new_user)
-        db.session.commit()
-        
-        login_user(new_user)
-
-        flash('Register successfully.', 'success')
-
-        return redirect(url_for('main.dashboard'))
-    return render_template('register.html')
-
-
-@main.route('/dashboard')
-@login_required
-def dashboard():
-    return render_template('dashboard.html', user=current_user)
-
-@main.route('/users')
-@login_required
-def users():
-    users = User.query.all()
-    return render_template('users/users.html', users=users, user=current_user)
-
-
-@main.route('/add_user', methods=['GET', 'POST'])
-@login_required
-def add_user():
-    form = UserForm()
-    if form.validate_on_submit():
-        user = User.query.filter_by(username=form.username.data).first()
-        if user:
-            flash('Username already exists')
-            return redirect(url_for('main.add_user'))
-        new_user = User(username=form.username.data, password=generate_password_hash(form.password.data, method='pbkdf2:sha256'))
-        db.session.add(new_user)
-        db.session.commit()
-        return redirect(url_for('main.users'))
-    return render_template('users/user_form.html', form=form, title='Add User', user=current_user)
-
-@main.route('/edit_user/<int:user_id>', methods=['GET', 'POST'])
-@login_required
-def edit_user(user_id):
-    user = User.query.get_or_404(user_id)
-    form = UserForm(obj=user)
-    if form.validate_on_submit():
-        user.username = form.username.data
-        user.password = generate_password_hash(form.password.data, method='pbkdf2:sha256')
-        db.session.commit()
-        return redirect(url_for('main.users'))
-    return render_template('users/user_form.html', form=form, title='Edit User', user=current_user)
-
-@main.route('/delete_user/<int:user_id>', methods=['POST'])
-@login_required
-def delete_user(user_id):
-    user = User.query.get_or_404(user_id)
-    db.session.delete(user)
-    db.session.commit()
-    return redirect(url_for('main.users'))
-
-@main.route('/syllabus')
-@login_required
-def syllabus():
-    syllabus = Syllabus.query.filter(Syllabus.parent_id == None).all()
-    return render_template('syllabus.html', syllabus=syllabus, user=current_user)
-
-@main.route('/add_syllabus', methods=['GET', 'POST'])
-@login_required
-def add_syllabus():
-    form = SyllabusForm()
-    parent_id = request.args.get('parent_id')
-    if form.validate_on_submit():
-        parent_id = form.parent_id.data
-        if not parent_id:
-            parent_id = None
-        new_syllabus = Syllabus(name=form.name.data, description=form.description.data, parent_id=parent_id)
-        db.session.add(new_syllabus)
-        db.session.commit()
-        return redirect(url_for('main.syllabus'))
-    if parent_id:
-        form.parent_id.data = parent_id
-    return render_template('syllabus_form.html', form=form, title='Add Syllabus', user=current_user)
-
-@main.route('/edit_syllabus/<int:syllabus_id>', methods=['GET', 'POST'])
-@login_required
-def edit_syllabus(syllabus_id):
-    syllabus = Syllabus.query.get_or_404(syllabus_id)
-    form = SyllabusForm(obj=syllabus)
-    if form.validate_on_submit():
-        syllabus.name = form.name.data
-        syllabus.description = form.description.data
-        parent_id = form.parent_id.data
-        if not parent_id:
-            parent_id = None
-        syllabus.parent_id = parent_id
-        db.session.commit()
-        return redirect(url_for('main.syllabus'))
-    return render_template('syllabus_form.html', form=form, title='Edit Syllabus', user=current_user)
-
-@main.route('/delete_syllabus/<int:syllabus_id>', methods=['POST'])
-@login_required
-def delete_syllabus(syllabus_id):
-    syllabus = Syllabus.query.get_or_404(syllabus_id)
-    db.session.delete(syllabus)
-    db.session.commit()
-    return redirect(url_for('main.syllabus'))
-
-@main.route('/scripts')
+@script_bp.route('/scripts')
 @login_required
 def scripts():
     scripts = Script.query.all()
     return render_template('scripts/scripts.html', scripts=scripts, user=current_user)
 
-@main.route('/script/<int:script_id>')
+@script_bp.route('/script/<int:script_id>')
 @login_required
 def script_detail(script_id):
     script = Script.query.get_or_404(script_id)
     return render_template('scripts/script_detail.html', script=script, user=current_user)
 
 
-@main.route('/add_script', methods=['GET', 'POST'])
+@script_bp.route('/add_script', methods=['GET', 'POST'])
 @login_required
 def add_script():
     form = ScriptForm()
@@ -264,7 +137,7 @@ def add_script():
                 db.session.add(new_scene)
 
             db.session.commit()
-            return redirect(url_for('main.scripts'))
+            return redirect(url_for('script_bp.scripts'))
 
         except Exception as e:
             db.session.rollback()
@@ -275,13 +148,13 @@ def add_script():
     return render_template('scripts/script_form.html', form=form, title='Add Script', user=current_user)
 
 
-@main.route('/generate_code/<int:scene_id>', methods=['GET', 'POST'])
+@script_bp.route('/generate_code/<int:scene_id>', methods=['GET', 'POST'])
 @login_required
 def generate_code(scene_id):
     scene = Scene.query.get_or_404(scene_id)
     if request.method == 'GET':
         flash('Please use the button on the script page to generate code.', 'info')
-        return redirect(url_for('main.script_detail', script_id=scene.script_id))
+        return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
 
     gemini_model = os.getenv("GEMINI_MODEL")
 
@@ -306,20 +179,25 @@ def generate_code(scene_id):
         logging.error(f"Error generating code for scene {scene.id}: {e}", exc_info=True)
         flash(f'Error generating code: {e}', 'danger')
 
-    return redirect(url_for('main.script_detail', script_id=scene.script_id))
+    return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
 
-@main.route('/generate_video/<int:scene_id>', methods=['GET', 'POST'])
+@script_bp.route('/generate_video/<int:scene_id>', methods=['GET', 'POST'])
 @login_required
 def generate_video(scene_id):
     scene = Scene.query.get_or_404(scene_id)
     if request.method == 'GET':
         flash('Please use the button on the script page to generate videos.', 'info')
-        return redirect(url_for('main.script_detail', script_id=scene.script_id))
-
-    # Check if the code is empty or just whitespace
+        return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
+        
     if not scene.code or not scene.code.strip():
         flash('Please generate the code for this scene first.', 'danger')
-        return redirect(url_for('main.script_detail', script_id=scene.script_id))
+        return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
+
+    try:
+        validated_code = _sanitize_and_validate_code(scene.code)
+    except ValueError as e:
+        flash(f'Error in generated code: {e}', 'danger')
+        return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
 
     video_dir = os.path.join(os.getcwd(), 'app', 'static', 'videos')
     os.makedirs(video_dir, exist_ok=True)
@@ -329,9 +207,7 @@ def generate_video(scene_id):
     with tempfile.TemporaryDirectory() as temp_dir:
         file_path = os.path.join(temp_dir, f"{scene_name}.py")
         
-        # Dedent the code to remove any common leading whitespace, then indent it for the class method
-        dedented_code = textwrap.dedent(scene.code)
-        indented_code = textwrap.indent(dedented_code, '    ')
+        indented_code = textwrap.indent(validated_code, '    ')
 
         manim_code = f'''from manim import *
 class {scene_name}(Scene):
@@ -346,7 +222,7 @@ class {scene_name}(Scene):
         media_dir = os.path.join(temp_dir, "media")
 
         logging.info(f"Running Manim for scene {scene.id}... File path: {file_path}")
-
+        
         try:
             command = [
                 "manim",
@@ -363,32 +239,25 @@ class {scene_name}(Scene):
                 text=True, 
                 timeout=120
             )
+            
+            logging.info(f"Manim process return code: {process.returncode}")
+            logging.info(f"Manim process stdout: {process.stdout}")
+            logging.error(f"Manim process stderr: {process.stderr}")
 
             if process.returncode != 0:
-                logging.error(f"Manim process failed for scene {scene.id}:")
-                logging.error(f"STDOUT: {process.stdout}")
-                logging.error(f"STDERR: {process.stderr}")
                 flash(f'Error generating video: {process.stderr}', 'danger')
             else:
-                logging.info(f"Manim process completed successfully for scene {scene.id}.")
-                video_found = False
-                for root, dirs, files in os.walk(media_dir):
-                    for file in files:
-                        if file.endswith(".mp4"):
-                            manim_video_path = os.path.join(root, file)
-                            unique_filename = f"{scene_name}_{uuid.uuid4().hex}.mp4"
-                            final_video_path = os.path.join(video_dir, unique_filename)
-                            shutil.move(manim_video_path, final_video_path)
+                video_files = glob.glob(os.path.join(media_dir, '**', '*.mp4'), recursive=True)
+                if video_files:
+                    manim_video_path = video_files[0]
+                    unique_filename = f"{scene_name}_{uuid.uuid4().hex}.mp4"
+                    final_video_path = os.path.join(video_dir, unique_filename)
+                    shutil.move(manim_video_path, final_video_path)
 
-                            scene.video_path = os.path.join('videos', unique_filename)
-                            db.session.commit()
-                            flash('Video generated successfully!', 'success')
-                            video_found = True
-                            break
-                    if video_found:
-                        break
-                
-                if not video_found:
+                    scene.video_path = os.path.join('videos', unique_filename)
+                    db.session.commit()
+                    flash('Video generated successfully!', 'success')
+                else:
                     flash('Generated video file not found.', 'danger')
 
         except subprocess.TimeoutExpired:
@@ -399,9 +268,23 @@ class {scene_name}(Scene):
             logging.error(f"An unexpected error occurred during video generation for scene {scene.id}: {e}")
             flash(f'An unexpected error occurred: {e}', 'danger')
 
-    return redirect(url_for('main.script_detail', script_id=scene.script_id))
+    return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
 
-@main.route('/edit_script/<int:script_id>', methods=['GET', 'POST'])
+@script_bp.route('/remove_code/<int:scene_id>', methods=['POST'])
+@login_required
+def remove_code(scene_id):
+    scene = Scene.query.get_or_404(scene_id)
+    if scene.video_path:
+        video_path = os.path.join(os.getcwd(), 'app', 'static', scene.video_path)
+        if os.path.exists(video_path):
+            os.remove(video_path)
+    scene.code = None
+    scene.video_path = None
+    db.session.commit()
+    flash('Generated code and video have been removed.', 'success')
+    return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
+
+@script_bp.route('/edit_script/<int:script_id>', methods=['GET', 'POST'])
 @login_required
 def edit_script(script_id):
     script = Script.query.get_or_404(script_id)
@@ -442,28 +325,14 @@ def edit_script(script_id):
 
         script.syllabus_id = syllabus_id
         db.session.commit()
-        return redirect(url_for('main.scripts'))
+        return redirect(url_for('script_bp.scripts'))
 
     return render_template('scripts/script_form.html', form=form, title='Edit Script', user=current_user)
 
-@main.route('/delete_script/<int:script_id>', methods=['POST'])
+@script_bp.route('/delete_script/<int:script_id>', methods=['POST'])
 @login_required
 def delete_script(script_id):
     script = Script.query.get_or_404(script_id)
     db.session.delete(script)
     db.session.commit()
-    return redirect(url_for('main.scripts'))
-
-
-@main.route('/api/syllabus/<int:parent_id>')
-@login_required
-def get_syllabus_children(parent_id):
-    children = Syllabus.query.filter_by(parent_id=parent_id).all()
-    return jsonify([{'id': child.id, 'name': child.name} for child in children])
-
-
-@main.route('/logout')
-@login_required
-def logout():
-    logout_user()
-    return redirect(url_for('main.login'))
+    return redirect(url_for('script_bp.scripts'))

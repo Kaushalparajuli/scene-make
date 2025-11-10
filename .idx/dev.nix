@@ -12,6 +12,7 @@
     pkgs.pkg-config 
     pkgs.ffmpeg
     pkgs.stdenv.cc.cc.lib
+    pkgs.texlive.combined.scheme-full
   ];
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"

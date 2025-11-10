@@ -196,11 +196,17 @@ def add_script():
         
         prompt = f'Generate a script title and description for the following syllabus path: {" -> ".join(path)}'
         try:
-            model = genai.GenerativeModel('gemini-pro')
+            model = genai.GenerativeModel(os.getenv("GEMINI_MODEL"))
             response = model.generate_content(prompt)
             response_text = response.text
+            
+            # Validate the response
+            if 'Title:' not in response_text or 'Description:' not in response_text:
+                raise Exception("Invalid AI response format. Please try again.")
+
             title = response_text.split('\n')[0].replace('Title: ','').strip()
             description = '\n'.join(response_text.split('\n')[1:]).replace('Description: ','').strip()
+
         except Exception as e:
             flash(f'Error generating script: {e}')
             return render_template('scripts/script_form.html', form=form, title='Add Script', user=current_user)
@@ -253,8 +259,6 @@ def edit_script(script_id):
             flash('Please select a syllabus item.')
             return render_template('scripts/script_form.html', form=form, title='Edit Script', user=current_user)
 
-        script.title = form.title.data
-        script.description = form.description.data
         script.syllabus_id = syllabus_id
         db.session.commit()
         return redirect(url_for('main.scripts'))

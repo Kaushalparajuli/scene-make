@@ -1,0 +1,25 @@
+python-dotenv could not parse statement starting at line 3
+python-dotenv could not parse statement starting at line 3
+python-dotenv could not parse statement starting at line 3
+ * Serving Flask app 'run.py'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:9002
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+python-dotenv could not parse statement starting at line 3
+python-dotenv could not parse statement starting at line 3
+python-dotenv could not parse statement starting at line 3
+ * Debugger is active!
+ * Debugger PIN: 902-377-637
+127.0.0.1 - - [10/Nov/2025 02:48:43] "[32mGET /?monospaceUid=484739 HTTP/1.1[0m" 302 -
+127.0.0.1 - - [10/Nov/2025 02:48:43] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [10/Nov/2025 02:48:43] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [10/Nov/2025 02:48:46] "GET /scripts HTTP/1.1" 200 -
+127.0.0.1 - - [10/Nov/2025 02:48:46] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [10/Nov/2025 02:48:47] "GET /add_script HTTP/1.1" 200 -
+127.0.0.1 - - [10/Nov/2025 02:48:47] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [10/Nov/2025 02:48:49] "GET /api/syllabus/10 HTTP/1.1" 200 -
+127.0.0.1 - - [10/Nov/2025 02:48:50] "GET /api/syllabus/11 HTTP/1.1" 200 -
+127.0.0.1 - - [10/Nov/2025 02:48:52] "POST /add_script HTTP/1.1" 200 -
+127.0.0.1 - - [10/Nov/2025 02:48:53] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -

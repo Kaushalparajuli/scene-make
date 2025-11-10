@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My App{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="bg-gray-100">
+    <div x-data="{ sidebarOpen: false }">
+        <div class="flex h-screen bg-gray-100">
+            <!-- Sidebar -->
+            <div :class="sidebarOpen ? 'translate-x-0 ease-out' : '-translate-x-full ease-in'" class="fixed z-30 inset-y-0 left-0 w-64 transition duration-300 transform bg-blue-800 overflow-y-auto lg:translate-x-0 lg:static lg:inset-0">
+                <div class="flex items-center justify-center mt-8">
+                    <div class="flex items-center">
+                        <i class="fas fa-bolt text-white text-2xl"></i>
+                        <span class="text-white text-2xl mx-2 font-semibold">Dashboard</span>
+                    </div>
+                </div>
+    
+                <nav class="mt-10">
+                    <a class="flex items-center mt-4 py-2 px-6 text-gray-100 hover:bg-blue-700 {% if request.path == url_for('main.dashboard') %}bg-blue-700{% endif %}" href="{{ url_for('main.dashboard') }}">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span class="mx-3">Dashboard</span>
+                    </a>
+    
+                    <a class="flex items-center mt-4 py-2 px-6 text-gray-100 hover:bg-blue-700 {% if request.path == url_for('main.users') %}bg-blue-700{% endif %}" href="{{ url_for('main.users') }}">
+                        <i class="fas fa-users"></i>
+                        <span class="mx-3">Users</span>
+                    </a>
+                    <a class="flex items-center mt-4 py-2 px-6 text-gray-100 hover:bg-blue-700 {% if request.path == url_for('main.users') %}bg-blue-700{% endif %}" href="{{ url_for('main.syllabus') }}">
+                        <i class="fas fa-users"></i>
+                        <span class="mx-3">Syllabus</span>
+                    </a>
+                    <a class="flex items-center mt-4 py-2 px-6 text-gray-100 hover:bg-blue-700 {% if request.path == url_for('main.users') %}bg-blue-700{% endif %}" href="{{ url_for('main.scripts') }}">
+                        <i class="fas fa-users"></i>
+                        <span class="mx-3">Scripts</span>
+                    </a>
+                </nav>
+            </div>
+    
+            <!-- Main content -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                <!-- Top bar -->
+                <header class="flex justify-between items-center py-4 px-6 bg-white border-b-4 border-blue-600">
+                    <div class="flex items-center">
+                        <button @click="sidebarOpen = true" class="text-gray-500 focus:outline-none lg:hidden">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+    
+                    <div class="flex items-center">
+                        <span class="mr-4">Welcome, {{ user.username }}</span>
+                        <a href="{{ url_for('main.logout') }}" class="text-blue-500 hover:underline">Logout</a>
+                    </div>
+                </header>
+
+                {% block content %}
+                {% endblock %}
+    
+            
+            </div>
+        </div>
+    </div>
+   
+
+<script src="https://cdn.jsdelivr.net/npm/@alpinejs/cdn@3.x.x/dist/cdn.min.js"></script>
+
+
+</body>
+</html>

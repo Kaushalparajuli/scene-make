@@ -1,3 +1,4 @@
 #!/bin/sh
 source .venv/bin/activate
-python -u -m flask --app main run -p $PORT --debug
+export FLASK_APP=run.py
+python -u -m flask run -p ${PORT:-8081}

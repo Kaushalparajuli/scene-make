@@ -285,8 +285,7 @@ def generate_code(scene_id):
 
     gemini_model = os.getenv("GEMINI_MODEL")
 
-    prompt = f'''Generate Manim code for the following scene description: '{scene.description}'. The code should be a single Python code block, ready to be executed. Do not include the ```python markdown wrapper.'''
-
+    prompt = f'''Generate only the Python code for the body of a Manim 'construct(self)' method. The code should be based on the following scene description: '{scene.description}'. Do not include 'def construct(self):', the class definition, or any imports. The code should consist only of Manim API calls like self.play(), Text(...), etc.'''
     try:
         model = genai.GenerativeModel(gemini_model)
         response = model.generate_content(prompt)
@@ -330,12 +329,16 @@ def generate_video(scene_id):
     with tempfile.TemporaryDirectory() as temp_dir:
         file_path = os.path.join(temp_dir, f"{scene_name}.py")
         
-        indented_code = textwrap.indent(scene.code, '    ')
+        # Dedent the code to remove any common leading whitespace, then indent it for the class method
+        dedented_code = textwrap.dedent(scene.code)
+        indented_code = textwrap.indent(dedented_code, '    ')
+
         manim_code = f'''from manim import *
 class {scene_name}(Scene):
     def construct(self):
 {indented_code}
 '''
+        logging.info(f"Writing Manim code to {file_path}:\n{manim_code}")
 
         with open(file_path, "w") as f:
             f.write(manim_code)

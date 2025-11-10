@@ -1,293 +1,425 @@
  * Serving Flask app 'run.py'
  * Debug mode: on
-2025-11-10 05:41:14,858 INFO werkzeug MainThread : [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+2025-11-10 06:29:46,631 INFO werkzeug MainThread : [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
  * Running on http://127.0.0.1:9002
-2025-11-10 05:41:14,858 INFO werkzeug MainThread : [33mPress CTRL+C to quit[0m
-2025-11-10 05:41:14,867 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
-2025-11-10 05:41:16,335 WARNING werkzeug MainThread :  * Debugger is active!
-2025-11-10 05:41:16,343 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
-2025-11-10 05:41:16,563 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:16] "[32mGET /?monospaceUid=981281 HTTP/1.1[0m" 302 -
-2025-11-10 05:41:16,751 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:16] "GET /dashboard HTTP/1.1" 200 -
-2025-11-10 05:41:16,937 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:16] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 05:41:18,533 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:18] "GET /scripts HTTP/1.1" 200 -
-2025-11-10 05:41:18,733 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:18] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 05:41:20,726 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:20] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 05:41:21,252 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:21] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 05:41:24,368 INFO root Thread-17 (process_request_thread) : Running Manim for scene 1...
-2025-11-10 05:41:24,369 INFO root Thread-17 (process_request_thread) : File path: /tmp/tmpwwlkbbda/Scene1.py
-2025-11-10 05:41:26,617 ERROR root Thread-17 (process_request_thread) : Manim process failed for scene 1:
-2025-11-10 05:41:26,619 ERROR root Thread-17 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
+2025-11-10 06:29:46,632 INFO werkzeug MainThread : [33mPress CTRL+C to quit[0m
+2025-11-10 06:29:46,641 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
+2025-11-10 06:29:48,026 WARNING werkzeug MainThread :  * Debugger is active!
+2025-11-10 06:29:48,032 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
+2025-11-10 06:29:48,268 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:48] "GET /users?monospaceUid=529779 HTTP/1.1" 200 -
+2025-11-10 06:29:48,537 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:48] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:29:50,138 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:50] "GET /scripts HTTP/1.1" 200 -
+2025-11-10 06:29:50,312 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:50] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:29:51,559 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:51] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:29:51,751 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:51] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:29:55,332 INFO root Thread-16 (process_request_thread) : Writing Manim code to /tmp/tmpu9s92rz7/Scene1.py:
+from manim import *
+class Scene1(Scene):
+    def construct(self):
+    # Revisiting fundamental trigonometric identities
+            title_text = Text("Fundamental Trigonometric Identities").scale(0.8)
+            self.play(Write(title_text))
+            self.wait(1)
 
+            sin_squared_cos_squared = MathTex("sin^2(\\theta) + cos^2(\\theta) = 1").scale(0.7)
+            self.play(Transform(title_text, sin_squared_cos_squared))
+            self.wait(2)
 
-2025-11-10 05:41:26,619 ERROR root Thread-17 (process_request_thread) : STDERR: Traceback (most recent call last):
-  File "/home/user/scene-maker/.venv/bin/manim", line 8, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1462, in __call__
-    return self.main(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1383, in main
-    rv = self.invoke(ctx)
-         ^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1850, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1246, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 814, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/commands.py", line 121, in render
-    for SceneClass in scene_classes_from_file(file):
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 167, in scene_classes_from_file
-    module = get_module(file_path)
-             ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 67, in get_module
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/tmpwwlkbbda/Scene1.py", line 4
-    from manim import *
-    ^
-IndentationError: expected an indented block after function definition on line 3
+            tan_sec = MathTex("\\tan^2(\\theta) + 1 = sec^2(\\theta)").scale(0.7)
+            self.play(Transform(title_text, tan_sec))
+            self.wait(2)
 
-2025-11-10 05:41:26,622 INFO werkzeug Thread-17 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:26] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
-2025-11-10 05:41:26,811 INFO werkzeug Thread-18 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:26] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 05:41:27,002 INFO werkzeug Thread-19 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 05:41:27] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 05:42:32,500 INFO werkzeug Thread-1 :  * Detected change in '/home/user/scene-maker/app/routes.py', reloading
-2025-11-10 05:42:32,507 INFO werkzeug Thread-1 :  * Detected change in '/home/user/scene-maker/app/routes.py', reloading
-2025-11-10 05:42:33,706 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
-2025-11-10 05:42:35,283 WARNING werkzeug MainThread :  * Debugger is active!
-2025-11-10 05:42:35,290 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
-2025-11-10 06:02:59,601 INFO werkzeug Thread-9 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:02:59] "[32mGET /?monospaceUid=0 HTTP/1.1[0m" 302 -
-2025-11-10 06:02:59,943 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:02:59] "GET /dashboard HTTP/1.1" 200 -
-2025-11-10 06:03:00,027 INFO werkzeug Thread-11 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:00] "[32mGET /?monospaceUid=989175 HTTP/1.1[0m" 302 -
-2025-11-10 06:03:00,262 INFO werkzeug Thread-12 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:00] "GET /dashboard HTTP/1.1" 200 -
-2025-11-10 06:03:00,991 INFO werkzeug Thread-13 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:00] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:03,149 INFO werkzeug Thread-14 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:03] "GET /scripts HTTP/1.1" 200 -
-2025-11-10 06:03:03,388 INFO werkzeug Thread-15 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:03] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:04,551 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:04] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 06:03:04,770 INFO werkzeug Thread-17 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:04] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:07,890 INFO root Thread-18 (process_request_thread) : Running Manim for scene 1... File path: /tmp/tmpinepif_5/Scene1.py
-2025-11-10 06:03:13,403 ERROR root Thread-18 (process_request_thread) : Manim process failed for scene 1:
-2025-11-10 06:03:13,404 ERROR root Thread-18 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
+            cot_csc = MathTex("1 + cot^2(\\theta) = csc^2(\\theta)").scale(0.7)
+            self.play(Transform(title_text, cot_csc))
+            self.wait(3)
 
+            # Introduce multiple angle formulas
+            self.play(FadeOut(title_text))
+            multiple_angle_title = Text("Multiple Angle Formulas").scale(0.8)
+            self.play(Write(multiple_angle_title))
+            self.wait(2)
 
-2025-11-10 06:03:13,405 ERROR root Thread-18 (process_request_thread) : STDERR: Traceback (most recent call last):
-  File "/home/user/scene-maker/.venv/bin/manim", line 8, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1462, in __call__
-    return self.main(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1383, in main
-    rv = self.invoke(ctx)
-         ^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1850, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1246, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 814, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/commands.py", line 121, in render
-    for SceneClass in scene_classes_from_file(file):
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 167, in scene_classes_from_file
-    module = get_module(file_path)
-             ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 67, in get_module
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/tmpinepif_5/Scene1.py", line 4
-    from manim import *
-    ^
-IndentationError: expected an indented block after function definition on line 3
+            double_angle_intro = Text("What about formulas for angles like 2θ, 3θ, etc.?").scale(0.6)
+            self.play(Transform(multiple_angle_title, double_angle_intro))
+            self.wait(3)
 
-2025-11-10 06:03:13,417 INFO werkzeug Thread-18 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:13] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
-2025-11-10 06:03:13,592 INFO werkzeug Thread-19 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:13] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 06:03:13,791 INFO werkzeug Thread-20 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:13] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:35,622 INFO werkzeug Thread-21 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:35] "GET /syllabus HTTP/1.1" 200 -
-2025-11-10 06:03:35,809 INFO werkzeug Thread-22 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:35] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:36,475 INFO werkzeug Thread-23 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:36] "GET /scripts HTTP/1.1" 200 -
-2025-11-10 06:03:36,685 INFO werkzeug Thread-24 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:36] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:39,407 INFO werkzeug Thread-25 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:39] "[32mPOST /delete_script/1 HTTP/1.1[0m" 302 -
-2025-11-10 06:03:39,581 INFO werkzeug Thread-26 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:39] "GET /scripts HTTP/1.1" 200 -
-2025-11-10 06:03:39,779 INFO werkzeug Thread-27 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:39] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:41,025 INFO werkzeug Thread-28 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:41] "GET /add_script HTTP/1.1" 200 -
-2025-11-10 06:03:41,226 INFO werkzeug Thread-29 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:41] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:44,361 INFO werkzeug Thread-30 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:44] "GET /api/syllabus/10 HTTP/1.1" 200 -
-2025-11-10 06:03:45,564 INFO werkzeug Thread-31 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:45] "GET /api/syllabus/11 HTTP/1.1" 200 -
-2025-11-10 06:03:53,535 INFO root Thread-32 (process_request_thread) : AI Response: response:
-GenerateContentResponse(
-    done=True,
-    iterator=None,
-    result=protos.GenerateContentResponse({
-      "candidates": [
-        {
-          "content": {
-            "parts": [
-              {
-                "text": "```json\n[\n  {\n    \"scene_number\": 1,\n    \"scene_title\": \"Introduction to Multiple Angle Formulas\",\n    \"scene_description\": \"We'll begin by revisiting fundamental trigonometric identities. Then, we'll introduce the concept of multiple angle formulas and explain why they are useful, setting the stage for deriving specific identities.\"\n  },\n  {\n    \"scene_number\": 2,\n    \"scene_title\": \"Deriving the Double Angle Formula for Sine\",\n    \"scene_description\": \"This scene focuses on deriving the double angle formula for sine (sin(2\u03b8)) using the angle addition formula for sine. We'll work through the derivation step-by-step and look at an example application.\"\n  },\n  {\n    \"scene_number\": 3,\n    \"scene_title\": \"Deriving the Double Angle Formulas for Cosine\",\n    \"scene_description\": \"We'll explore the three forms of the double angle formula for cosine (cos(2\u03b8)). The derivation will use the angle addition formula for cosine and the Pythagorean identity. We'll also show how the different forms relate to each other.\"\n  },\n  {\n    \"scene_number\": 4,\n    \"scene_title\": \"Deriving the Double Angle Formula for Tangent\",\n    \"scene_description\": \"This scene covers the derivation of the double angle formula for tangent (tan(2\u03b8)) using the angle addition formula for tangent. We'll also discuss the conditions under which this formula is valid.\"\n  },\n  {\n    \"scene_number\": 5,\n    \"scene_title\": \"Applications of Double Angle Formulas (Part 1)\",\n    \"scene_description\": \"We'll work through practical examples that demonstrate how to use the double angle formulas to simplify trigonometric expressions and solve equations. This will include problems where we evaluate trigonometric functions of angles that are twice known angles.\"\n  },\n  {\n    \"scene_number\": 6,\n    \"scene_title\": \"Applications of Double Angle Formulas (Part 2)\",\n    \"scene_description\": \"Continuing with applications, this scene will feature more complex problems, potentially involving proving identities using double angle formulas or solving trigonometric equations where these formulas are key to finding the solution.\"\n  },\n  {\n    \"scene_number\": 7,\n    \"scene_title\": \"Introduction to Triple Angle Formulas\",\n    \"scene_description\": \"We'll transition to triple angle formulas by expressing sin(3\u03b8), cos(3\u03b8), and tan(3\u03b8) in terms of trigonometric functions of \u03b8. This will involve using double angle formulas in conjunction with angle addition formulas.\"\n  },\n  {\n    \"scene_number\": 8,\n    \"scene_title\": \"Deriving the Triple Angle Formula for Sine\",\n    \"scene_description\": \"A focused scene on deriving the triple angle formula for sine (sin(3\u03b8)). We'll break down sin(3\u03b8) into sin(2\u03b8 + \u03b8) and apply the appropriate addition and double angle formulas to arrive at the final form.\"\n  },\n  {\n    \"scene_number\": 9,\n    \"scene_title\": \"Deriving the Triple Angle Formula for Cosine\",\n    \"scene_description\": \"This scene will detail the derivation of the triple angle formula for cosine (cos(3\u03b8)). Similar to sine, we'll use sin(2\u03b8 + \u03b8) and the relevant identities to reach the desired expression.\"\n  },\n  {\n    \"scene_number\": 10,\n    \"scene_title\": \"Deriving the Triple Angle Formula for Tangent\",\n    \"scene_description\": \"We'll derive the triple angle formula for tangent (tan(3\u03b8)) by expanding tan(2\u03b8 + \u03b8) and substituting the tangent addition formula and the double angle formula for tangent.\"\n  },\n  {\n    \"scene_number\": 11,\n    \"scene_title\": \"Applications of Triple Angle Formulas\",\n    \"scene_description\": \"This scene will explore how triple angle formulas can be used to simplify expressions and solve specific trigonometric problems. We'll work through examples to illustrate their utility.\"\n  },\n  {\n    \"scene_number\": 12,\n    \"scene_title\": \"Higher Multiples and Generalization (Brief Overview)\",\n    \"scene_description\": \"A brief introduction to the possibility of deriving formulas for higher multiples (e.g., quadruple, quintuple angles). We'll discuss the general approach and the increasing complexity.\"\n  },\n  {\n    \"scene_number\": 13,\n    \"scene_title\": \"Review and Practice Problems\",\n    \"scene_description\": \"A comprehensive review of all multiple angle formulas covered (double and triple). This scene will be dedicated to working through a variety of practice problems that integrate concepts from different formulas.\"\n  },\n  {\n    \"scene_number\": 14,\n    \"scene_title\": \"Solving Trigonometric Equations with Multiple Angles\",\n    \"scene_description\": \"This scene focuses on advanced trigonometric equation solving techniques, specifically when the argument of the trigonometric function involves a multiple angle (e.g., sin(2x) = 1/2).\"\n  },\n  {\n    \"scene_number\": 15,\n    \"scene_title\": \"Proving Identities with Multiple Angle Formulas\",\n    \"scene_description\": \"This scene is dedicated to proving trigonometric identities that require the strategic application of double and triple angle formulas, along with other fundamental identities.\"\n  }\n]\n```"
-              }
-            ],
-            "role": "model"
-          },
-          "finish_reason": "STOP",
-          "index": 0
-        }
-      ],
-      "usage_metadata": {
-        "prompt_token_count": 63,
-        "candidates_token_count": 1212,
-        "total_token_count": 1275
-      },
-      "model_version": "gemini-2.5-flash-lite"
-    }),
-)
-2025-11-10 06:03:53,536 INFO root Thread-32 (process_request_thread) : AI Response Text: ```json
-[
-  {
-    "scene_number": 1,
-    "scene_title": "Introduction to Multiple Angle Formulas",
-    "scene_description": "We'll begin by revisiting fundamental trigonometric identities. Then, we'll introduce the concept of multiple angle formulas and explain why they are useful, setting the stage for deriving specific identities."
-  },
-  {
-    "scene_number": 2,
-    "scene_title": "Deriving the Double Angle Formula for Sine",
-    "scene_description": "This scene focuses on deriving the double angle formula for sine (sin(2θ)) using the angle addition formula for sine. We'll work through the derivation step-by-step and look at an example application."
-  },
-  {
-    "scene_number": 3,
-    "scene_title": "Deriving the Double Angle Formulas for Cosine",
-    "scene_description": "We'll explore the three forms of the double angle formula for cosine (cos(2θ)). The derivation will use the angle addition formula for cosine and the Pythagorean identity. We'll also show how the different forms relate to each other."
-  },
-  {
-    "scene_number": 4,
-    "scene_title": "Deriving the Double Angle Formula for Tangent",
-    "scene_description": "This scene covers the derivation of the double angle formula for tangent (tan(2θ)) using the angle addition formula for tangent. We'll also discuss the conditions under which this formula is valid."
-  },
-  {
-    "scene_number": 5,
-    "scene_title": "Applications of Double Angle Formulas (Part 1)",
-    "scene_description": "We'll work through practical examples that demonstrate how to use the double angle formulas to simplify trigonometric expressions and solve equations. This will include problems where we evaluate trigonometric functions of angles that are twice known angles."
-  },
-  {
-    "scene_number": 6,
-    "scene_title": "Applications of Double Angle Formulas (Part 2)",
-    "scene_description": "Continuing with applications, this scene will feature more complex problems, potentially involving proving identities using double angle formulas or solving trigonometric equations where these formulas are key to finding the solution."
-  },
-  {
-    "scene_number": 7,
-    "scene_title": "Introduction to Triple Angle Formulas",
-    "scene_description": "We'll transition to triple angle formulas by expressing sin(3θ), cos(3θ), and tan(3θ) in terms of trigonometric functions of θ. This will involve using double angle formulas in conjunction with angle addition formulas."
-  },
-  {
-    "scene_number": 8,
-    "scene_title": "Deriving the Triple Angle Formula for Sine",
-    "scene_description": "A focused scene on deriving the triple angle formula for sine (sin(3θ)). We'll break down sin(3θ) into sin(2θ + θ) and apply the appropriate addition and double angle formulas to arrive at the final form."
-  },
-  {
-    "scene_number": 9,
-    "scene_title": "Deriving the Triple Angle Formula for Cosine",
-    "scene_description": "This scene will detail the derivation of the triple angle formula for cosine (cos(3θ)). Similar to sine, we'll use sin(2θ + θ) and the relevant identities to reach the desired expression."
-  },
-  {
-    "scene_number": 10,
-    "scene_title": "Deriving the Triple Angle Formula for Tangent",
-    "scene_description": "We'll derive the triple angle formula for tangent (tan(3θ)) by expanding tan(2θ + θ) and substituting the tangent addition formula and the double angle formula for tangent."
-  },
-  {
-    "scene_number": 11,
-    "scene_title": "Applications of Triple Angle Formulas",
-    "scene_description": "This scene will explore how triple angle formulas can be used to simplify expressions and solve specific trigonometric problems. We'll work through examples to illustrate their utility."
-  },
-  {
-    "scene_number": 12,
-    "scene_title": "Higher Multiples and Generalization (Brief Overview)",
-    "scene_description": "A brief introduction to the possibility of deriving formulas for higher multiples (e.g., quadruple, quintuple angles). We'll discuss the general approach and the increasing complexity."
-  },
-  {
-    "scene_number": 13,
-    "scene_title": "Review and Practice Problems",
-    "scene_description": "A comprehensive review of all multiple angle formulas covered (double and triple). This scene will be dedicated to working through a variety of practice problems that integrate concepts from different formulas."
-  },
-  {
-    "scene_number": 14,
-    "scene_title": "Solving Trigonometric Equations with Multiple Angles",
-    "scene_description": "This scene focuses on advanced trigonometric equation solving techniques, specifically when the argument of the trigonometric function involves a multiple angle (e.g., sin(2x) = 1/2)."
-  },
-  {
-    "scene_number": 15,
-    "scene_title": "Proving Identities with Multiple Angle Formulas",
-    "scene_description": "This scene is dedicated to proving trigonometric identities that require the strategic application of double and triple angle formulas, along with other fundamental identities."
-  }
-]
-```
-2025-11-10 06:03:53,557 INFO werkzeug Thread-32 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:53] "[32mPOST /add_script HTTP/1.1[0m" 302 -
-2025-11-10 06:03:53,724 INFO werkzeug Thread-35 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:53] "GET /scripts HTTP/1.1" 200 -
-2025-11-10 06:03:53,907 INFO werkzeug Thread-36 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:53] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:03:55,570 INFO werkzeug Thread-37 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:55] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 06:03:55,782 INFO werkzeug Thread-38 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:03:55] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:04:00,396 INFO werkzeug Thread-39 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:00] "[32mPOST /generate_code/1 HTTP/1.1[0m" 302 -
-2025-11-10 06:04:00,580 INFO werkzeug Thread-41 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:00] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 06:04:00,796 INFO werkzeug Thread-42 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:00] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:04:04,461 INFO root Thread-43 (process_request_thread) : Running Manim for scene 1... File path: /tmp/tmpzckm9yo4/Scene1.py
-2025-11-10 06:04:07,321 ERROR root Thread-43 (process_request_thread) : Manim process failed for scene 1:
-2025-11-10 06:04:07,322 ERROR root Thread-43 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
+            # Explain usefulness
+            usefulness_title = Text("Why are they useful?").scale(0.8)
+            self.play(FadeOut(multiple_angle_title))
+            self.play(Write(usefulness_title))
+            self.wait(1)
 
+            simplification_point = Text("- Simplify complex trigonometric expressions.").scale(0.5).next_to(usefulness_title, DOWN, buff=0.5)
+            self.play(Write(simplification_point))
+            self.wait(2)
 
-2025-11-10 06:04:07,334 ERROR root Thread-43 (process_request_thread) : STDERR: Traceback (most recent call last):
-  File "/home/user/scene-maker/.venv/bin/manim", line 8, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1462, in __call__
-    return self.main(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1383, in main
-    rv = self.invoke(ctx)
-         ^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1850, in invoke
-    return _process_result(sub_ctx.command.invoke(sub_ctx))
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 1246, in invoke
-    return ctx.invoke(self.callback, **ctx.params)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/click/core.py", line 814, in invoke
-    return callback(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/commands.py", line 121, in render
-    for SceneClass in scene_classes_from_file(file):
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 167, in scene_classes_from_file
-    module = get_module(file_path)
-             ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/module_ops.py", line 67, in get_module
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/tmp/tmpzckm9yo4/Scene1.py", line 4
-    from manim import *
-    ^
-IndentationError: expected an indented block after function definition on line 3
+            evaluation_point = Text("- Evaluate trigonometric functions of larger angles.").scale(0.5).next_to(simplification_point, DOWN, buff=0.3)
+            self.play(Write(evaluation_point))
+            self.wait(2)
 
-2025-11-10 06:04:07,347 INFO werkzeug Thread-43 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:07] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
-2025-11-10 06:04:07,551 INFO werkzeug Thread-44 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:07] "GET /script/1 HTTP/1.1" 200 -
-2025-11-10 06:04:07,770 INFO werkzeug Thread-45 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:04:07] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-10 06:06:12,919 INFO werkzeug Thread-1 :  * Detected change in '/home/user/scene-maker/app/static/videos/Scene1.py', reloading
-2025-11-10 06:06:15,876 INFO werkzeug MainThread :  * Restarting with watchdog (inotify)
-2025-11-10 06:06:21,747 WARNING werkzeug MainThread :  * Debugger is active!
-2025-11-10 06:06:21,754 INFO werkzeug MainThread :  * Debugger PIN: 297-774-980
-2025-11-10 06:12:03,529 INFO werkzeug Thread-9 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:12:03] "GET /script/1?monospaceUid=812884 HTTP/1.1" 200 -
-2025-11-10 06:12:03,710 INFO werkzeug Thread-10 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:12:03] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+            integration_point = Text("- Useful in calculus, particularly integration.").scale(0.5).next_to(evaluation_point, DOWN, buff=0.3)
+            self.play(Write(integration_point))
+            self.wait(3)
+
+            # Setting the stage for derivation
+            self.play(FadeOut(usefulness_title, simplification_point, evaluation_point, integration_point))
+            derivation_stage_text = Text("Let's explore how to derive these identities.").scale(0.7)
+            self.play(Write(derivation_stage_text))
+            self.wait(3)
+            self.play(FadeOut(derivation_stage_text))
+
+2025-11-10 06:29:55,333 INFO root Thread-16 (process_request_thread) : Running Manim for scene 1... File path: /tmp/tmpu9s92rz7/Scene1.py
+2025-11-10 06:29:59,290 ERROR root Thread-16 (process_request_thread) : Manim process failed for scene 1:
+2025-11-10 06:29:59,290 ERROR root Thread-16 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
+
+[2;36m[11/10/25 06:29:57][0m[2;36m [0m[32mINFO    [0m Animation [32m0[0m : Partial      ]8;id=711939;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/scene_file_writer.py\[2mscene_file_writer.py[0m]8;;\[2m:[0m]8;id=796234;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/scene_file_writer.py#588\[2m588[0m]8;;\
+[2;36m                    [0m         movie file written in      [2m                        [0m
+[2;36m                    [0m         [32m'/tmp/tmpu9s92rz7/media/vi[0m [2m                        [0m
+[2;36m                    [0m         [32mdeos/Scene1/480p15/partial[0m [2m                        [0m
+[2;36m                    [0m         [32m_movie_files/Scene1/118581[0m [2m                        [0m
+[2;36m                    [0m         [32m8338_3877550241_223132457.[0m [2m                        [0m
+[2;36m                    [0m         [32mmp4'[0m                       [2m                        [0m
+[2;36m                   [0m[2;36m [0m[32mINFO    [0m Animation [32m1[0m : Partial      ]8;id=978553;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/scene_file_writer.py\[2mscene_file_writer.py[0m]8;;\[2m:[0m]8;id=414014;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/scene_file_writer.py#588\[2m588[0m]8;;\
+[2;36m                    [0m         movie file written in      [2m                        [0m
+[2;36m                    [0m         [32m'/tmp/tmpu9s92rz7/media/vi[0m [2m                        [0m
+[2;36m                    [0m         [32mdeos/Scene1/480p15/partial[0m [2m                        [0m
+[2;36m                    [0m         [32m_movie_files/Scene1/624642[0m [2m                        [0m
+[2;36m                    [0m         [32m324_4217992463_556234733.m[0m [2m                        [0m
+[2;36m                    [0m         [32mp4'[0m                        [2m                        [0m
+[2;36m                   [0m[2;36m [0m[32mINFO    [0m [1;33mWriting[0m sin^[1;35m2[0m[1m([0m\theta[1m)[0m +     ]8;id=380382;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/tex_file_writing.py\[2mtex_file_writing.py[0m]8;;\[2m:[0m]8;id=316875;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/tex_file_writing.py#111\[2m111[0m]8;;\
+[2;36m                    [0m         cos^[1;35m2[0m[1m([0m\theta[1m)[0m = [32m1[0m to        [2m                       [0m
+[2;36m                    [0m         [35m/tmp/tmpu9s92rz7/media/Tex/[0m [2m                       [0m
+[2;36m                    [0m         [95m679d9f3a6c1f51d4.tex[0m        [2m                       [0m
+
+2025-11-10 06:29:59,290 ERROR root Thread-16 (process_request_thread) : STDERR: 
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):   0%|          | 0/30 [00:00<?, ?it/s]
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):  27%|██▋       | 8/30 [00:00<00:00, 72.17it/s]
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):  60%|██████    | 18/30 [00:00<00:00, 86.33it/s]
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):  93%|█████████▎| 28/30 [00:00<00:00, 90.49it/s]
+                                                                                                                 
+[31m╭─[0m[31m────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m─────────────────────[0m[31m─╮[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/[0m[1mc[0m [31m│[0m
+[31m│[0m [1mommands.py[0m:125 in render                                                     [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m122 [0m[2m│   │   │   [0m[94mtry[0m:                                                       [31m│[0m
+[31m│[0m   [2m123 [0m[2m│   │   │   │   [0m[94mwith[0m tempconfig({}):                                   [31m│[0m
+[31m│[0m   [2m124 [0m[2m│   │   │   │   │   [0mscene = SceneClass()                               [31m│[0m
+[31m│[0m [31m❱ [0m125 [2m│   │   │   │   │   [0mscene.render()                                     [31m│[0m
+[31m│[0m   [2m126 [0m[2m│   │   │   [0m[94mexcept[0m [96mException[0m:                                          [31m│[0m
+[31m│[0m   [2m127 [0m[2m│   │   │   │   [0m[1;4merror_console.print_exception()[0m                        [31m│[0m
+[31m│[0m   [2m128 [0m[2m│   │   │   │   [0msys.exit([94m1[0m)                                            [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/[0m[1mscene.[0m [31m│[0m
+[31m│[0m [1mpy[0m:237 in render                                                             [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 234 [0m[2;33m│   │   [0m[33m"""[0m                                                           [31m│[0m
+[31m│[0m   [2m 235 [0m[2m│   │   [0m[96mself[0m.setup()                                                  [31m│[0m
+[31m│[0m   [2m 236 [0m[2m│   │   [0m[94mtry[0m:                                                          [31m│[0m
+[31m│[0m [31m❱ [0m 237 [2m│   │   │   [0m[96mself[0m.construct()                                          [31m│[0m
+[31m│[0m   [2m 238 [0m[2m│   │   [0m[94mexcept[0m EndSceneEarlyException:                                [31m│[0m
+[31m│[0m   [2m 239 [0m[2m│   │   │   [0m[94mpass[0m                                                      [31m│[0m
+[31m│[0m   [2m 240 [0m[2m│   │   [0m[1;4;94mexcept[0m[1;4m RerunSceneException:[0m                                   [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/tmp/tmpu9s92rz7/[0m[1mScene1.py[0m:9 in construct                                    [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 6 [0m[2m│   │   │   [0m[96mself[0m.play(Write(title_text))                                [31m│[0m
+[31m│[0m   [2m 7 [0m[2m│   │   │   [0m[96mself[0m.wait([94m1[0m)                                                [31m│[0m
+[31m│[0m   [2m 8 [0m[2m│   │   │   [0m                                                            [31m│[0m
+[31m│[0m [31m❱ [0m 9 [2m│   │   │   [0msin_squared_cos_squared = [1;4mMathTex([0m[1;4;33m"[0m[1;4;33msin^2([0m[1;4;33m\\[0m[1;4;33mtheta) + cos^2([0m[1;4;33m\[0m [31m│[0m
+[31m│[0m   [2m10 [0m[2m│   │   │   [0m[96mself[0m.play(Transform(title_text, sin_squared_cos_squared))   [31m│[0m
+[31m│[0m   [2m11 [0m[2m│   │   │   [0m[96mself[0m.wait([94m2[0m)                                                [31m│[0m
+[31m│[0m   [2m12 [0m                                                                        [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
+[31m│[0m [2m/[0m[1mtex_mobject.py[0m:277 in __init__                                              [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m274 [0m[2m│   │   [0m[96mself[0m.brace_notation_split_occurred = [94mFalse[0m                     [31m│[0m
+[31m│[0m   [2m275 [0m[2m│   │   [0m[96mself[0m.tex_strings = [96mself[0m._break_up_tex_strings(tex_strings)     [31m│[0m
+[31m│[0m   [2m276 [0m[2m│   │   [0m[94mtry[0m:                                                           [31m│[0m
+[31m│[0m [31m❱ [0m277 [2m│   │   │   [0m[96msuper[0m().[92m__init__[0m(                                          [31m│[0m
+[31m│[0m   [2m278 [0m[2m│   │   │   │   [0m[96mself[0m.arg_separator.join([96mself[0m.tex_strings),             [31m│[0m
+[31m│[0m   [2m279 [0m[2m│   │   │   │   [0mtex_environment=[96mself[0m.tex_environment,                  [31m│[0m
+[31m│[0m   [2m280 [0m[2m│   │   │   │   [0mtex_template=[96mself[0m.tex_template,                        [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
+[31m│[0m [2m/[0m[1mtex_mobject.py[0m:80 in __init__                                               [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 77 [0m[2m│   │   [0m                                                               [31m│[0m
+[31m│[0m   [2m 78 [0m[2m│   │   [0m[94massert[0m [96misinstance[0m(tex_string, [96mstr[0m)                             [31m│[0m
+[31m│[0m   [2m 79 [0m[2m│   │   [0m[96mself[0m.tex_string = tex_string                                   [31m│[0m
+[31m│[0m [31m❱ [0m 80 [2m│   │   [0mfile_name = [1;4mtex_to_svg_file([0m                                   [31m│[0m
+[31m│[0m   [2m 81 [0m[2m│   │   │   [0m[1;4;96mself[0m[1;4m._get_modified_expression(tex_string),[0m                 [31m│[0m
+[31m│[0m   [2m 82 [0m[2m│   │   │   [0m[1;4menvironment=[0m[1;4;96mself[0m[1;4m.tex_environment,[0m                          [31m│[0m
+[31m│[0m   [2m 83 [0m[2m│   │   │   [0m[1;4mtex_template=[0m[1;4;96mself[0m[1;4m.tex_template,[0m                            [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/[0m[1mtex_fi[0m [31m│[0m
+[31m│[0m [1mle_writing.py[0m:65 in tex_to_svg_file                                          [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 62 [0m[2m│   [0m[94mif[0m svg_file.exists():                                              [31m│[0m
+[31m│[0m   [2m 63 [0m[2m│   │   [0m[94mreturn[0m svg_file                                                [31m│[0m
+[31m│[0m   [2m 64 [0m[2m│   [0m                                                                   [31m│[0m
+[31m│[0m [31m❱ [0m 65 [2m│   [0mdvi_file = [1;4mcompile_tex([0m                                            [31m│[0m
+[31m│[0m   [2m 66 [0m[2m│   │   [0m[1;4mtex_file,[0m                                                      [31m│[0m
+[31m│[0m   [2m 67 [0m[2m│   │   [0m[1;4mtex_template.tex_compiler,[0m                                     [31m│[0m
+[31m│[0m   [2m 68 [0m[2m│   │   [0m[1;4mtex_template.output_format,[0m                                    [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/[0m[1mtex_fi[0m [31m│[0m
+[31m│[0m [1mle_writing.py[0m:208 in compile_tex                                             [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m205 [0m[2m│   │   │   [0mtex_file,                                                  [31m│[0m
+[31m│[0m   [2m206 [0m[2m│   │   │   [0mtex_dir,                                                   [31m│[0m
+[31m│[0m   [2m207 [0m[2m│   │   [0m)                                                              [31m│[0m
+[31m│[0m [31m❱ [0m208 [2m│   │   [0mcp = [1;4msubprocess.run(command, stdout=subprocess.DEVNULL)[0m        [31m│[0m
+[31m│[0m   [2m209 [0m[2m│   │   [0m[94mif[0m cp.returncode != [94m0[0m:                                         [31m│[0m
+[31m│[0m   [2m210 [0m[2m│   │   │   [0mlog_file = tex_file.with_suffix([33m"[0m[33m.log[0m[33m"[0m)                    [31m│[0m
+[31m│[0m   [2m211 [0m[2m│   │   │   [0mprint_all_tex_errors(log_file, tex_compiler, tex_file)     [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/nix/store/s0p1kr5mvs0j42dq5r08kgqbi0k028f2-python3-3.11.10/lib/python3.11/[0m[1ms[0m [31m│[0m
+[31m│[0m [1mubprocess.py[0m:548 in run                                                      [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 545 [0m[2m│   │   [0mkwargs[[33m'[0m[33mstdout[0m[33m'[0m] = PIPE                                       [31m│[0m
+[31m│[0m   [2m 546 [0m[2m│   │   [0mkwargs[[33m'[0m[33mstderr[0m[33m'[0m] = PIPE                                       [31m│[0m
+[31m│[0m   [2m 547 [0m[2m│   [0m                                                                  [31m│[0m
+[31m│[0m [31m❱ [0m 548 [2m│   [0m[94mwith[0m [1;4mPopen(*popenargs, **kwargs)[0m [94mas[0m process:                      [31m│[0m
+[31m│[0m   [2m 549 [0m[2m│   │   [0m[94mtry[0m:                                                          [31m│[0m
+[31m│[0m   [2m 550 [0m[2m│   │   │   [0mstdout, stderr = process.communicate([96minput[0m, timeout=timeo [31m│[0m
+[31m│[0m   [2m 551 [0m[2m│   │   [0m[94mexcept[0m TimeoutExpired [94mas[0m exc:                                 [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/nix/store/s0p1kr5mvs0j42dq5r08kgqbi0k028f2-python3-3.11.10/lib/python3.11/[0m[1ms[0m [31m│[0m
+[31m│[0m [1mubprocess.py[0m:1026 in __init__                                                [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m1023 [0m[2m│   │   │   │   │   [0m[96mself[0m.stderr = io.TextIOWrapper([96mself[0m.stderr,       [31m│[0m
+[31m│[0m   [2m1024 [0m[2m│   │   │   │   │   │   │   [0mencoding=encoding, errors=errors)         [31m│[0m
+[31m│[0m   [2m1025 [0m[2m│   │   │   [0m                                                          [31m│[0m
+[31m│[0m [31m❱ [0m1026 [2m│   │   │   [0m[96mself[0m._execute_child(args, executable, preexec_fn, close_f [31m│[0m
+[31m│[0m   [2m1027 [0m[2m│   │   │   │   │   │   │   │   [0mpass_fds, cwd, env,                   [31m│[0m
+[31m│[0m   [2m1028 [0m[2m│   │   │   │   │   │   │   │   [0mstartupinfo, creationflags, shell,    [31m│[0m
+[31m│[0m   [2m1029 [0m[2m│   │   │   │   │   │   │   │   [0mp2cread, p2cwrite,                    [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/nix/store/s0p1kr5mvs0j42dq5r08kgqbi0k028f2-python3-3.11.10/lib/python3.11/[0m[1ms[0m [31m│[0m
+[31m│[0m [1mubprocess.py[0m:1955 in _execute_child                                          [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m1952 [0m[2m│   │   │   │   │   [0m[94mif[0m errno_num != [94m0[0m:                                [31m│[0m
+[31m│[0m   [2m1953 [0m[2m│   │   │   │   │   │   [0merr_msg = os.strerror(errno_num)              [31m│[0m
+[31m│[0m   [2m1954 [0m[2m│   │   │   │   │   [0m[94mif[0m err_filename [95mis[0m [95mnot[0m [94mNone[0m:                      [31m│[0m
+[31m│[0m [31m❱ [0m1955 [2m│   │   │   │   │   │   [0m[1;4;94mraise[0m[1;4m child_exception_type(errno_num, err_msg[0m [31m│[0m
+[31m│[0m   [2m1956 [0m[2m│   │   │   │   │   [0m[94melse[0m:                                             [31m│[0m
+[31m│[0m   [2m1957 [0m[2m│   │   │   │   │   │   [0m[94mraise[0m child_exception_type(errno_num, err_msg [31m│[0m
+[31m│[0m   [2m1958 [0m[2m│   │   │   │   [0m[94mraise[0m child_exception_type(err_msg)                   [31m│[0m
+[31m╰──────────────────────────────────────────────────────────────────────────────╯[0m
+[1;91mFileNotFoundError: [0m[1m[[0mErrno [32m2[0m[1m][0m No such file or directory: [32m'latex'[0m
+
+2025-11-10 06:29:59,303 INFO werkzeug Thread-16 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:59] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
+2025-11-10 06:29:59,498 INFO werkzeug Thread-17 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:59] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:29:59,716 INFO werkzeug Thread-18 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:29:59] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:30:25,497 INFO werkzeug Thread-19 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:30:25] "[32mGET /?monospaceUid=0 HTTP/1.1[0m" 302 -
+2025-11-10 06:30:25,697 INFO werkzeug Thread-20 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:30:25] "GET /dashboard HTTP/1.1" 200 -
+2025-11-10 06:30:25,874 INFO werkzeug Thread-21 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:30:25] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:30:26,163 INFO werkzeug Thread-22 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:30:26] "[32mGET /?monospaceUid=257817 HTTP/1.1[0m" 302 -
+2025-11-10 06:30:26,349 INFO werkzeug Thread-23 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:30:26] "GET /dashboard HTTP/1.1" 200 -
+2025-11-10 06:30:26,537 INFO werkzeug Thread-24 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:30:26] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:31:45,959 INFO werkzeug Thread-25 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:31:45] "GET /scripts HTTP/1.1" 200 -
+2025-11-10 06:31:46,125 INFO werkzeug Thread-26 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:31:46] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:31:47,166 INFO werkzeug Thread-27 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:31:47] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:31:47,334 INFO werkzeug Thread-28 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:31:47] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-10 06:31:49,905 INFO root Thread-29 (process_request_thread) : Writing Manim code to /tmp/tmp779qukdq/Scene1.py:
+from manim import *
+class Scene1(Scene):
+    def construct(self):
+    # Revisiting fundamental trigonometric identities
+            title_text = Text("Fundamental Trigonometric Identities").scale(0.8)
+            self.play(Write(title_text))
+            self.wait(1)
+
+            sin_squared_cos_squared = MathTex("sin^2(\\theta) + cos^2(\\theta) = 1").scale(0.7)
+            self.play(Transform(title_text, sin_squared_cos_squared))
+            self.wait(2)
+
+            tan_sec = MathTex("\\tan^2(\\theta) + 1 = sec^2(\\theta)").scale(0.7)
+            self.play(Transform(title_text, tan_sec))
+            self.wait(2)
+
+            cot_csc = MathTex("1 + cot^2(\\theta) = csc^2(\\theta)").scale(0.7)
+            self.play(Transform(title_text, cot_csc))
+            self.wait(3)
+
+            # Introduce multiple angle formulas
+            self.play(FadeOut(title_text))
+            multiple_angle_title = Text("Multiple Angle Formulas").scale(0.8)
+            self.play(Write(multiple_angle_title))
+            self.wait(2)
+
+            double_angle_intro = Text("What about formulas for angles like 2θ, 3θ, etc.?").scale(0.6)
+            self.play(Transform(multiple_angle_title, double_angle_intro))
+            self.wait(3)
+
+            # Explain usefulness
+            usefulness_title = Text("Why are they useful?").scale(0.8)
+            self.play(FadeOut(multiple_angle_title))
+            self.play(Write(usefulness_title))
+            self.wait(1)
+
+            simplification_point = Text("- Simplify complex trigonometric expressions.").scale(0.5).next_to(usefulness_title, DOWN, buff=0.5)
+            self.play(Write(simplification_point))
+            self.wait(2)
+
+            evaluation_point = Text("- Evaluate trigonometric functions of larger angles.").scale(0.5).next_to(simplification_point, DOWN, buff=0.3)
+            self.play(Write(evaluation_point))
+            self.wait(2)
+
+            integration_point = Text("- Useful in calculus, particularly integration.").scale(0.5).next_to(evaluation_point, DOWN, buff=0.3)
+            self.play(Write(integration_point))
+            self.wait(3)
+
+            # Setting the stage for derivation
+            self.play(FadeOut(usefulness_title, simplification_point, evaluation_point, integration_point))
+            derivation_stage_text = Text("Let's explore how to derive these identities.").scale(0.7)
+            self.play(Write(derivation_stage_text))
+            self.wait(3)
+            self.play(FadeOut(derivation_stage_text))
+
+2025-11-10 06:31:49,906 INFO root Thread-29 (process_request_thread) : Running Manim for scene 1... File path: /tmp/tmp779qukdq/Scene1.py
+2025-11-10 06:31:55,585 ERROR root Thread-29 (process_request_thread) : Manim process failed for scene 1:
+2025-11-10 06:31:55,589 ERROR root Thread-29 (process_request_thread) : STDOUT: Manim Community [32mv0.[0m[32m19.0[0m
+
+[2;36m[11/10/25 06:31:54][0m[2;36m [0m[32mINFO    [0m Animation [32m0[0m : Partial      ]8;id=918345;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/scene_file_writer.py\[2mscene_file_writer.py[0m]8;;\[2m:[0m]8;id=880476;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/scene_file_writer.py#588\[2m588[0m]8;;\
+[2;36m                    [0m         movie file written in      [2m                        [0m
+[2;36m                    [0m         [32m'/tmp/tmp779qukdq/media/vi[0m [2m                        [0m
+[2;36m                    [0m         [32mdeos/Scene1/480p15/partial[0m [2m                        [0m
+[2;36m                    [0m         [32m_movie_files/Scene1/118581[0m [2m                        [0m
+[2;36m                    [0m         [32m8338_4163799308_223132457.[0m [2m                        [0m
+[2;36m                    [0m         [32mmp4'[0m                       [2m                        [0m
+[2;36m                   [0m[2;36m [0m[32mINFO    [0m Animation [32m1[0m : Partial      ]8;id=360648;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/scene_file_writer.py\[2mscene_file_writer.py[0m]8;;\[2m:[0m]8;id=69957;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/scene_file_writer.py#588\[2m588[0m]8;;\
+[2;36m                    [0m         movie file written in      [2m                        [0m
+[2;36m                    [0m         [32m'/tmp/tmp779qukdq/media/vi[0m [2m                        [0m
+[2;36m                    [0m         [32mdeos/Scene1/480p15/partial[0m [2m                        [0m
+[2;36m                    [0m         [32m_movie_files/Scene1/624642[0m [2m                        [0m
+[2;36m                    [0m         [32m324_4217992463_1874438654.[0m [2m                        [0m
+[2;36m                    [0m         [32mmp4'[0m                       [2m                        [0m
+[2;36m                   [0m[2;36m [0m[32mINFO    [0m [1;33mWriting[0m sin^[1;35m2[0m[1m([0m\theta[1m)[0m +     ]8;id=835190;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/tex_file_writing.py\[2mtex_file_writing.py[0m]8;;\[2m:[0m]8;id=583474;file:///home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/tex_file_writing.py#111\[2m111[0m]8;;\
+[2;36m                    [0m         cos^[1;35m2[0m[1m([0m\theta[1m)[0m = [32m1[0m to        [2m                       [0m
+[2;36m                    [0m         [35m/tmp/tmp779qukdq/media/Tex/[0m [2m                       [0m
+[2;36m                    [0m         [95m679d9f3a6c1f51d4.tex[0m        [2m                       [0m
+
+2025-11-10 06:31:55,596 ERROR root Thread-29 (process_request_thread) : STDERR: 
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):   0%|          | 0/30 [00:00<?, ?it/s]
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):  17%|█▋        | 5/30 [00:00<00:00, 47.21it/s]
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):  33%|███▎      | 10/30 [00:00<00:00, 42.68it/s]
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):  50%|█████     | 15/30 [00:00<00:00, 38.79it/s]
+Animation 0: Write(Text('Fundamental Trigonometric Identities')):  73%|███████▎  | 22/30 [00:00<00:00, 47.16it/s]
+                                                                                                                 
+[31m╭─[0m[31m────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m─────────────────────[0m[31m─╮[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/[0m[1mc[0m [31m│[0m
+[31m│[0m [1mommands.py[0m:125 in render                                                     [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m122 [0m[2m│   │   │   [0m[94mtry[0m:                                                       [31m│[0m
+[31m│[0m   [2m123 [0m[2m│   │   │   │   [0m[94mwith[0m tempconfig({}):                                   [31m│[0m
+[31m│[0m   [2m124 [0m[2m│   │   │   │   │   [0mscene = SceneClass()                               [31m│[0m
+[31m│[0m [31m❱ [0m125 [2m│   │   │   │   │   [0mscene.render()                                     [31m│[0m
+[31m│[0m   [2m126 [0m[2m│   │   │   [0m[94mexcept[0m [96mException[0m:                                          [31m│[0m
+[31m│[0m   [2m127 [0m[2m│   │   │   │   [0m[1;4merror_console.print_exception()[0m                        [31m│[0m
+[31m│[0m   [2m128 [0m[2m│   │   │   │   [0msys.exit([94m1[0m)                                            [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/[0m[1mscene.[0m [31m│[0m
+[31m│[0m [1mpy[0m:237 in render                                                             [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 234 [0m[2;33m│   │   [0m[33m"""[0m                                                           [31m│[0m
+[31m│[0m   [2m 235 [0m[2m│   │   [0m[96mself[0m.setup()                                                  [31m│[0m
+[31m│[0m   [2m 236 [0m[2m│   │   [0m[94mtry[0m:                                                          [31m│[0m
+[31m│[0m [31m❱ [0m 237 [2m│   │   │   [0m[96mself[0m.construct()                                          [31m│[0m
+[31m│[0m   [2m 238 [0m[2m│   │   [0m[94mexcept[0m EndSceneEarlyException:                                [31m│[0m
+[31m│[0m   [2m 239 [0m[2m│   │   │   [0m[94mpass[0m                                                      [31m│[0m
+[31m│[0m   [2m 240 [0m[2m│   │   [0m[1;4;94mexcept[0m[1;4m RerunSceneException:[0m                                   [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/tmp/tmp779qukdq/[0m[1mScene1.py[0m:9 in construct                                    [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 6 [0m[2m│   │   │   [0m[96mself[0m.play(Write(title_text))                                [31m│[0m
+[31m│[0m   [2m 7 [0m[2m│   │   │   [0m[96mself[0m.wait([94m1[0m)                                                [31m│[0m
+[31m│[0m   [2m 8 [0m[2m│   │   │   [0m                                                            [31m│[0m
+[31m│[0m [31m❱ [0m 9 [2m│   │   │   [0msin_squared_cos_squared = [1;4mMathTex([0m[1;4;33m"[0m[1;4;33msin^2([0m[1;4;33m\\[0m[1;4;33mtheta) + cos^2([0m[1;4;33m\[0m [31m│[0m
+[31m│[0m   [2m10 [0m[2m│   │   │   [0m[96mself[0m.play(Transform(title_text, sin_squared_cos_squared))   [31m│[0m
+[31m│[0m   [2m11 [0m[2m│   │   │   [0m[96mself[0m.wait([94m2[0m)                                                [31m│[0m
+[31m│[0m   [2m12 [0m                                                                        [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
+[31m│[0m [2m/[0m[1mtex_mobject.py[0m:277 in __init__                                              [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m274 [0m[2m│   │   [0m[96mself[0m.brace_notation_split_occurred = [94mFalse[0m                     [31m│[0m
+[31m│[0m   [2m275 [0m[2m│   │   [0m[96mself[0m.tex_strings = [96mself[0m._break_up_tex_strings(tex_strings)     [31m│[0m
+[31m│[0m   [2m276 [0m[2m│   │   [0m[94mtry[0m:                                                           [31m│[0m
+[31m│[0m [31m❱ [0m277 [2m│   │   │   [0m[96msuper[0m().[92m__init__[0m(                                          [31m│[0m
+[31m│[0m   [2m278 [0m[2m│   │   │   │   [0m[96mself[0m.arg_separator.join([96mself[0m.tex_strings),             [31m│[0m
+[31m│[0m   [2m279 [0m[2m│   │   │   │   [0mtex_environment=[96mself[0m.tex_environment,                  [31m│[0m
+[31m│[0m   [2m280 [0m[2m│   │   │   │   [0mtex_template=[96mself[0m.tex_template,                        [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
+[31m│[0m [2m/[0m[1mtex_mobject.py[0m:80 in __init__                                               [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 77 [0m[2m│   │   [0m                                                               [31m│[0m
+[31m│[0m   [2m 78 [0m[2m│   │   [0m[94massert[0m [96misinstance[0m(tex_string, [96mstr[0m)                             [31m│[0m
+[31m│[0m   [2m 79 [0m[2m│   │   [0m[96mself[0m.tex_string = tex_string                                   [31m│[0m
+[31m│[0m [31m❱ [0m 80 [2m│   │   [0mfile_name = [1;4mtex_to_svg_file([0m                                   [31m│[0m
+[31m│[0m   [2m 81 [0m[2m│   │   │   [0m[1;4;96mself[0m[1;4m._get_modified_expression(tex_string),[0m                 [31m│[0m
+[31m│[0m   [2m 82 [0m[2m│   │   │   [0m[1;4menvironment=[0m[1;4;96mself[0m[1;4m.tex_environment,[0m                          [31m│[0m
+[31m│[0m   [2m 83 [0m[2m│   │   │   [0m[1;4mtex_template=[0m[1;4;96mself[0m[1;4m.tex_template,[0m                            [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/[0m[1mtex_fi[0m [31m│[0m
+[31m│[0m [1mle_writing.py[0m:65 in tex_to_svg_file                                          [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 62 [0m[2m│   [0m[94mif[0m svg_file.exists():                                              [31m│[0m
+[31m│[0m   [2m 63 [0m[2m│   │   [0m[94mreturn[0m svg_file                                                [31m│[0m
+[31m│[0m   [2m 64 [0m[2m│   [0m                                                                   [31m│[0m
+[31m│[0m [31m❱ [0m 65 [2m│   [0mdvi_file = [1;4mcompile_tex([0m                                            [31m│[0m
+[31m│[0m   [2m 66 [0m[2m│   │   [0m[1;4mtex_file,[0m                                                      [31m│[0m
+[31m│[0m   [2m 67 [0m[2m│   │   [0m[1;4mtex_template.tex_compiler,[0m                                     [31m│[0m
+[31m│[0m   [2m 68 [0m[2m│   │   [0m[1;4mtex_template.output_format,[0m                                    [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/[0m[1mtex_fi[0m [31m│[0m
+[31m│[0m [1mle_writing.py[0m:208 in compile_tex                                             [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m205 [0m[2m│   │   │   [0mtex_file,                                                  [31m│[0m
+[31m│[0m   [2m206 [0m[2m│   │   │   [0mtex_dir,                                                   [31m│[0m
+[31m│[0m   [2m207 [0m[2m│   │   [0m)                                                              [31m│[0m
+[31m│[0m [31m❱ [0m208 [2m│   │   [0mcp = [1;4msubprocess.run(command, stdout=subprocess.DEVNULL)[0m        [31m│[0m
+[31m│[0m   [2m209 [0m[2m│   │   [0m[94mif[0m cp.returncode != [94m0[0m:                                         [31m│[0m
+[31m│[0m   [2m210 [0m[2m│   │   │   [0mlog_file = tex_file.with_suffix([33m"[0m[33m.log[0m[33m"[0m)                    [31m│[0m
+[31m│[0m   [2m211 [0m[2m│   │   │   [0mprint_all_tex_errors(log_file, tex_compiler, tex_file)     [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/nix/store/s0p1kr5mvs0j42dq5r08kgqbi0k028f2-python3-3.11.10/lib/python3.11/[0m[1ms[0m [31m│[0m
+[31m│[0m [1mubprocess.py[0m:548 in run                                                      [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m 545 [0m[2m│   │   [0mkwargs[[33m'[0m[33mstdout[0m[33m'[0m] = PIPE                                       [31m│[0m
+[31m│[0m   [2m 546 [0m[2m│   │   [0mkwargs[[33m'[0m[33mstderr[0m[33m'[0m] = PIPE                                       [31m│[0m
+[31m│[0m   [2m 547 [0m[2m│   [0m                                                                  [31m│[0m
+[31m│[0m [31m❱ [0m 548 [2m│   [0m[94mwith[0m [1;4mPopen(*popenargs, **kwargs)[0m [94mas[0m process:                      [31m│[0m
+[31m│[0m   [2m 549 [0m[2m│   │   [0m[94mtry[0m:                                                          [31m│[0m
+[31m│[0m   [2m 550 [0m[2m│   │   │   [0mstdout, stderr = process.communicate([96minput[0m, timeout=timeo [31m│[0m
+[31m│[0m   [2m 551 [0m[2m│   │   [0m[94mexcept[0m TimeoutExpired [94mas[0m exc:                                 [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/nix/store/s0p1kr5mvs0j42dq5r08kgqbi0k028f2-python3-3.11.10/lib/python3.11/[0m[1ms[0m [31m│[0m
+[31m│[0m [1mubprocess.py[0m:1026 in __init__                                                [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m1023 [0m[2m│   │   │   │   │   [0m[96mself[0m.stderr = io.TextIOWrapper([96mself[0m.stderr,       [31m│[0m
+[31m│[0m   [2m1024 [0m[2m│   │   │   │   │   │   │   [0mencoding=encoding, errors=errors)         [31m│[0m
+[31m│[0m   [2m1025 [0m[2m│   │   │   [0m                                                          [31m│[0m
+[31m│[0m [31m❱ [0m1026 [2m│   │   │   [0m[96mself[0m._execute_child(args, executable, preexec_fn, close_f [31m│[0m
+[31m│[0m   [2m1027 [0m[2m│   │   │   │   │   │   │   │   [0mpass_fds, cwd, env,                   [31m│[0m
+[31m│[0m   [2m1028 [0m[2m│   │   │   │   │   │   │   │   [0mstartupinfo, creationflags, shell,    [31m│[0m
+[31m│[0m   [2m1029 [0m[2m│   │   │   │   │   │   │   │   [0mp2cread, p2cwrite,                    [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m [2m/nix/store/s0p1kr5mvs0j42dq5r08kgqbi0k028f2-python3-3.11.10/lib/python3.11/[0m[1ms[0m [31m│[0m
+[31m│[0m [1mubprocess.py[0m:1955 in _execute_child                                          [31m│[0m
+[31m│[0m                                                                              [31m│[0m
+[31m│[0m   [2m1952 [0m[2m│   │   │   │   │   [0m[94mif[0m errno_num != [94m0[0m:                                [31m│[0m
+[31m│[0m   [2m1953 [0m[2m│   │   │   │   │   │   [0merr_msg = os.strerror(errno_num)              [31m│[0m
+[31m│[0m   [2m1954 [0m[2m│   │   │   │   │   [0m[94mif[0m err_filename [95mis[0m [95mnot[0m [94mNone[0m:                      [31m│[0m
+[31m│[0m [31m❱ [0m1955 [2m│   │   │   │   │   │   [0m[1;4;94mraise[0m[1;4m child_exception_type(errno_num, err_msg[0m [31m│[0m
+[31m│[0m   [2m1956 [0m[2m│   │   │   │   │   [0m[94melse[0m:                                             [31m│[0m
+[31m│[0m   [2m1957 [0m[2m│   │   │   │   │   │   [0m[94mraise[0m child_exception_type(errno_num, err_msg [31m│[0m
+[31m│[0m   [2m1958 [0m[2m│   │   │   │   [0m[94mraise[0m child_exception_type(err_msg)                   [31m│[0m
+[31m╰──────────────────────────────────────────────────────────────────────────────╯[0m
+[1;91mFileNotFoundError: [0m[1m[[0mErrno [32m2[0m[1m][0m No such file or directory: [32m'latex'[0m
+
+2025-11-10 06:31:55,609 INFO werkzeug Thread-29 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:31:55] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
+2025-11-10 06:31:55,792 INFO werkzeug Thread-30 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:31:55] "GET /script/1 HTTP/1.1" 200 -
+2025-11-10 06:31:55,983 INFO werkzeug Thread-31 (process_request_thread) : 127.0.0.1 - - [10/Nov/2025 06:31:55] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -

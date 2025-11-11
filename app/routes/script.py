@@ -1,17 +1,14 @@
-
 from flask import Blueprint, render_template, redirect, url_for, request, flash
 from flask_login import login_required, current_user
 from ..models import Script, Scene, Syllabus
 from .. import db
 from ..forms import ScriptForm
+from ..video_generator import generate_video_for_scene
 import google.generativeai as genai
 import os
 from dotenv import load_dotenv
 import logging
 import json
-import subprocess
-import shutil
-import uuid
 import ast
 import re
 
@@ -35,6 +32,16 @@ class CodeProcessor:
             if match:
                 return match.group(1).strip()
         return text.strip()
+
+def _safeguard_manim_code(code: str) -> str:
+    # Replace LaggedIn with LaggedStart, a common generation error
+    code = code.replace("LaggedIn", "LaggedStart")
+    
+    # Aggressively remove any font="..." parameter from all Tex(...) calls
+    # This is a frequent cause of LaTeX compilation errors
+    code = re.sub(r'(\bTex\b\([^)]*?)(,?\s*font\s*=\s*".*?")([^)]*?\))', r'\1\3', code)
+    
+    return code
 
 def _validate_and_extract_scene_class(code: str) -> (str, str):
     try:
@@ -167,25 +174,72 @@ def generate_code(scene_id):
     
     gemini_model = os.getenv("GEMINI_MODEL")
 
-    prompt = f'''Generate a complete Python script for a Manim animation.
-The script should be based on the following scene description: '{scene.description}'.
-The script MUST include:
-1. All necessary imports from `manim` (e.g., `from manim import *`).
-2. A single class definition that inherits from `manim.Scene`.
-3. A `construct(self)` method inside this class.
-4. The animation logic inside the `construct(self)` method.
-Do NOT include any other code, explanations, or markdown formatting. The output should be only the raw Python code for the script.
-'''
+    prompt = f"""You are an expert Manim script generator. Your task is to generate a single, complete, and syntactically correct Python script for a Manim animation based on a scene description.
+
+**Scene Description:**
+'{scene.description}'
+
+**CRITICAL RULES FOR CODE GENERATION:**
+
+1.  **Single File Output:** The output MUST be a single block of Python code with NO markdown or explanations.
+
+2.  **Imports:** ALWAYS start with `from manim import *`.
+
+3.  **Class Structure:** Create ONE class inheriting from `manim.Scene` with a `construct(self)` method.
+
+4.  **ALWAYS USE TEX FOR ALL TEXT (CRITICAL):**
+    *   Do NOT use the `Text` object. It is broken in this environment.
+    *   **ALWAYS use `Tex(...)` or `MathTex(...)` for ALL text.**
+    *   For plain text, wrap it in `\\text{{...}}`. Example: `Tex(r"\\text{{My Title}}")`.
+    *   For math, use standard LaTeX. Example: `MathTex(r"a^2 + b^2 = c^2")`.
+    *   NEVER use the `font` parameter. You can use `font_size`.
+
+5.  **FIT ALL CONTENT ON SCREEN (NON-NEGOTIABLE):**
+    *   **Step 1: Group ALL Mobjects:** After creating all your visual elements (Tex, MathTex, shapes, etc.), group them into a single `VGroup`.
+    *   **Step 2: Scale to Fit Height:** Immediately after creating the group, you MUST scale it to fit the screen's height. Use `.scale_to_fit_height(config.frame_height - 2)`.
+    *   **Step 3: Center the Group:** After scaling, you MUST center the group on the screen using `.move_to(ORIGIN)`.
+    *   This three-step process is mandatory for every scene to prevent overflow.
+
+6.  **Animation:** Animate the final, scaled, and centered `VGroup` using `Write`, `FadeIn`, etc.
+
+**MANDATORY WORKFLOW EXAMPLE:**
+```python
+from manim import *
+
+class MandatoryFitToScreenScene(Scene):
+    def construct(self):
+        # 1. Create all visual elements
+        title = Tex(r"\text{{Important Equations}}", font_size=42)
+        eq1 = MathTex(r"E = mc^2", font_size=38)
+        desc = Tex(r"\text{{A fundamental principle.}}", font_size=32)
+
+        # 2. Group all elements
+        content_group = VGroup(title, eq1, desc).arrange(DOWN, buff=0.4)
+
+        # 3. Scale the group to fit the screen height (MANDATORY)
+        content_group.scale_to_fit_height(config.frame_height - 2)
+
+        # 4. Center the group (MANDATORY)
+        content_group.move_to(ORIGIN)
+
+        # 5. Animate the final group
+        self.play(Write(content_group))
+        self.wait(3)
+```
+
+**OUTPUT FORMAT:** Provide ONLY the raw Python code, ready to execute with Manim.
+"""
     
     try:
         model = genai.GenerativeModel(gemini_model)
         response = model.generate_content(prompt)
         
         validated_code, _ = _validate_and_extract_scene_class(response.text)
+        safeguarded_code = _safeguard_manim_code(validated_code)
         
-        scene.code = validated_code
+        scene.code = safeguarded_code
         db.session.commit()
-        flash('Code generated and validated successfully!', 'success')
+        flash('Code generated and validated successfully with the new robust prompt!', 'success')
 
     except Exception as e:
         logging.error(f"Error generating code for scene {scene.id}: {e}", exc_info=True)
@@ -197,91 +251,7 @@ Do NOT include any other code, explanations, or markdown formatting. The output 
 @login_required
 def generate_video(scene_id):
     scene = Scene.query.get_or_404(scene_id)
-    
-    if not scene.code or not scene.code.strip():
-        flash('Please generate the code for this scene first.', 'danger')
-        return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
-
-    temp_media_dir = os.path.join(os.getcwd(), 'app', 'static', 'scenes', f'scene_{scene.id}_{uuid.uuid4().hex}')
-    os.makedirs(temp_media_dir, exist_ok=True)
-    
-    final_video_dir = os.path.join(os.getcwd(), 'app', 'static', 'videos')
-    os.makedirs(final_video_dir, exist_ok=True)
-
-    temp_script_path = os.path.join(temp_media_dir, f"scene_script_{scene.id}.py")
-
-    try:
-        validated_code, scene_class_name = _validate_and_extract_scene_class(scene.code)
-        
-        with open(temp_script_path, "w", encoding="utf-8") as f:
-            f.write(validated_code)
-
-        command = [
-            "manim",
-            temp_script_path,
-            scene_class_name,
-            "-ql",
-            "--media_dir", temp_media_dir,
-        ]
-        
-        logging.info(f"Executing Manim... Command: {' '.join(command)}")
-        
-        process = subprocess.run(
-            command,
-            capture_output=True,
-            text=True,
-            timeout=180,
-        )
-        
-        if process.returncode != 0:
-            error_output = process.stderr or process.stdout
-            logging.error(f"Manim execution failed for scene {scene.id}:\n{error_output}")
-            raise RuntimeError(f"Manim execution failed. See logs for details.")
-
-        rendered_video_path = None
-        for root, dirs, files in os.walk(temp_media_dir):
-            for file in files:
-                if file.endswith(".mp4") and file.startswith(scene_class_name):
-                    rendered_video_path = os.path.join(root, file)
-                    logging.info(f"Found rendered Manim video: {rendered_video_path}")
-                    break
-            if rendered_video_path:
-                break
-        
-        if not rendered_video_path or not os.path.exists(rendered_video_path):
-            log_dir_contents = []
-            for root, dirs, files in os.walk(temp_media_dir):
-                log_dir_contents.append(f"{root}: {files}")
-            logging.error(f"Manim ran but the expected video file was not found in {temp_media_dir}. Directory contents: {log_dir_contents}")
-            raise IOError("Manim did not produce the expected video file.")
-
-        unique_filename = f"scene_{scene.id}_{uuid.uuid4().hex}.mp4"
-        final_video_path = os.path.join(final_video_dir, unique_filename)
-        shutil.move(rendered_video_path, final_video_path)
-        logging.info(f"Moved final video to: {final_video_path}")
-
-        relative_video_path = os.path.join('videos', unique_filename).replace('\\', '/')
-        scene.video_path = relative_video_path
-        db.session.commit()
-
-        logging.info(f"Video path '{relative_video_path}' saved to database for scene {scene.id}.")
-        flash('Video generated and saved successfully!', 'success')
-
-    except (IOError, RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
-        logging.error(f"Error during video generation for scene {scene.id}: {e}", exc_info=True)
-        flash(f'Error generating video: {e}', 'danger')
-    except Exception as e:
-        logging.error(f"An unexpected error occurred during video generation for scene {scene.id}: {e}", exc_info=True)
-        flash(f'An unexpected error occurred: {e}', 'danger')
-    finally:
-        if os.path.exists(temp_media_dir):
-            try:
-                shutil.rmtree(temp_media_dir)
-                logging.info(f"Cleaned up temporary media directory: {temp_media_dir}")
-            except Exception as e:
-                 logging.error(f"Failed to clean up temporary directory {temp_media_dir}: {e}")
-
-
+    generate_video_for_scene(scene_id)
     return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
 
 @script_bp.route('/remove_code/<int:scene_id>', methods=['POST'])

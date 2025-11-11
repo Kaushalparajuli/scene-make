@@ -24,7 +24,7 @@ def login():
             return redirect(url_for('main_bp.dashboard'))
         else:
             flash('Invalid username or password')
-    return render_template('login.html')
+    return render_template('login.html', user=current_user)
 
 @auth_bp.route('/register', methods=['GET', 'POST'])
 def register():
@@ -52,7 +52,7 @@ def register():
         flash('Register successfully.', 'success')
 
         return redirect(url_for('main_bp.dashboard'))
-    return render_template('register.html')
+    return render_template('register.html', user=current_user)
 
 @auth_bp.route('/logout')
 @login_required

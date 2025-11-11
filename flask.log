@@ -1,6 +1,56 @@
-2025-11-11 11:07:48,563 INFO root Thread-38 (process_request_thread) : Code validated successfully. Found scene class: 'MultipleAngleIdentities'.
-2025-11-11 11:07:48,564 INFO root Thread-38 (process_request_thread) : Executing Manim... Command: /home/user/scene-maker/.venv/bin/manim /tmp/tmpor5dfue9/scene_script_1.py MultipleAngleIdentities -ql --media_dir /tmp/tmpor5dfue9
-2025-11-11 11:08:00,086 ERROR root Thread-38 (process_request_thread) : Manim execution failed for scene 1:
+2025-11-11 16:50:25,717 INFO root Thread-72 (process_request_thread) : Code validated successfully. Found scene class: 'DoubleAngleTangent'.
+2025-11-11 16:50:25,743 INFO werkzeug Thread-72 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:25] "[32mPOST /generate_code/3 HTTP/1.1[0m" 302 -
+2025-11-11 16:50:25,906 INFO root Thread-74 (process_request_thread) : --- Loading Script Detail for script_id: 1 ---
+2025-11-11 16:50:25,907 INFO root Thread-74 (process_request_thread) : Script Title: Multiple angle
+2025-11-11 16:50:25,907 INFO root Thread-74 (process_request_thread) : --- Scenes List ---
+2025-11-11 16:50:25,909 INFO root Thread-74 (process_request_thread) :   Scene 1: ID=1, Title='Introduction to Multiple Angle Identities', Description='This scene introduces the concept of multiple angl...', Has Code=True, Video Path='videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4'
+2025-11-11 16:50:25,912 INFO root Thread-74 (process_request_thread) :   Scene 2: ID=2, Title='Double Angle Identities for Sine and Cosine', Description='This scene focuses on deriving and applying the do...', Has Code=True, Video Path='None'
+2025-11-11 16:50:25,912 INFO root Thread-74 (process_request_thread) :   Scene 3: ID=3, Title='Double Angle Identity for Tangent', Description='This scene explains the derivation and application...', Has Code=True, Video Path='None'
+2025-11-11 16:50:25,912 INFO root Thread-74 (process_request_thread) :   Scene 4: ID=4, Title='Applications of Double Angle Identities', Description='This scene explores practical applications of doub...', Has Code=False, Video Path='None'
+2025-11-11 16:50:25,912 INFO root Thread-74 (process_request_thread) :   Scene 5: ID=5, Title='Half Angle Identities', Description='This scene introduces the half-angle identities, e...', Has Code=False, Video Path='None'
+2025-11-11 16:50:25,912 INFO root Thread-74 (process_request_thread) :   Scene 6: ID=6, Title='Triple Angle Identities (Optional/Advanced)', Description='This scene delves into the derivation and applicat...', Has Code=False, Video Path='None'
+2025-11-11 16:50:25,912 INFO root Thread-74 (process_request_thread) :   Scene 7: ID=7, Title='Solving Equations with Multiple Angles', Description='This scene focuses on solving trigonometric equati...', Has Code=False, Video Path='None'
+2025-11-11 16:50:25,913 INFO root Thread-74 (process_request_thread) :   Scene 8: ID=8, Title='Review and Practice with Multiple Angle Identities', Description='This concluding scene will summarize the key multi...', Has Code=False, Video Path='None'
+2025-11-11 16:50:25,913 INFO root Thread-74 (process_request_thread) : --- End of Scenes List ---
+2025-11-11 16:50:25,923 INFO werkzeug Thread-74 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:25] "GET /script/1 HTTP/1.1" 200 -
+2025-11-11 16:50:26,119 INFO werkzeug Thread-75 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:26] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-11 16:50:26,125 INFO werkzeug Thread-76 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:26] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:50:26,425 INFO werkzeug Thread-77 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:26] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:50:26,859 INFO werkzeug Thread-78 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:26] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:50:27,023 INFO werkzeug Thread-79 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:27] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:50:29,379 INFO root Thread-80 (process_request_thread) : Code validated successfully. Found scene class: 'DoubleAngleTangent'.
+2025-11-11 16:50:29,382 INFO root Thread-80 (process_request_thread) : Executing Manim... Command: /home/user/scene-maker/.venv/bin/manim /tmp/tmpi4dyv7jp/scene_script_3.py DoubleAngleTangent -qh --media_dir /tmp/tmpi4dyv7jp
+2025-11-11 16:50:42,998 ERROR root Thread-80 (process_request_thread) : Manim execution failed for scene 3:
+
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):   0%|          | 0/120 [00:00<?, ?it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):   3%|▎         | 4/120 [00:00<00:03, 36.41it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):   8%|▊         | 9/120 [00:00<00:02, 39.82it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  11%|█         | 13/120 [00:00<00:02, 39.35it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  14%|█▍        | 17/120 [00:00<00:02, 37.35it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  18%|█▊        | 21/120 [00:00<00:02, 37.53it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  21%|██        | 25/120 [00:00<00:02, 37.33it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  26%|██▌       | 31/120 [00:00<00:02, 41.62it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  30%|███       | 36/120 [00:00<00:02, 39.98it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  33%|███▎      | 40/120 [00:01<00:02, 39.60it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  37%|███▋      | 44/120 [00:01<00:01, 38.79it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  40%|████      | 48/120 [00:01<00:02, 35.96it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  44%|████▍     | 53/120 [00:01<00:01, 39.62it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  48%|████▊     | 58/120 [00:01<00:01, 39.31it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  52%|█████▏    | 62/120 [00:01<00:01, 37.18it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  55%|█████▌    | 66/120 [00:01<00:01, 35.76it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  58%|█████▊    | 70/120 [00:01<00:01, 33.54it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  62%|██████▏   | 74/120 [00:02<00:01, 31.09it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  66%|██████▌   | 79/120 [00:02<00:01, 33.71it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  69%|██████▉   | 83/120 [00:02<00:01, 32.69it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  72%|███████▎  | 87/120 [00:02<00:01, 31.58it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  77%|███████▋  | 92/120 [00:02<00:00, 33.54it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  81%|████████  | 97/120 [00:02<00:00, 35.72it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  85%|████████▌ | 102/120 [00:02<00:00, 37.77it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  88%|████████▊ | 106/120 [00:02<00:00, 37.74it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  92%|█████████▏| 110/120 [00:03<00:00, 36.24it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  95%|█████████▌| 114/120 [00:03<00:00, 33.76it/s]
+Animation 0: Write(Tex('\\textbf{Double Angle Identity for Tangent}')):  98%|█████████▊| 118/120 [00:03<00:00, 34.79it/s]
+                                                                                                                         
 [31m╭─[0m[31m────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m─────────────────────[0m[31m─╮[0m
 [31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/[0m[1mc[0m [31m│[0m
 [31m│[0m [1mommands.py[0m:125 in render                                                     [31m│[0m
@@ -24,15 +74,15 @@
 [31m│[0m   [2m 239 [0m[2m│   │   │   [0m[94mpass[0m                                                      [31m│[0m
 [31m│[0m   [2m 240 [0m[2m│   │   [0m[1;4;94mexcept[0m[1;4m RerunSceneException:[0m                                   [31m│[0m
 [31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/tmp/tmpor5dfue9/[0m[1mscene_script_1.py[0m:20 in construct                           [31m│[0m
+[31m│[0m [2m/tmp/tmpi4dyv7jp/[0m[1mscene_script_3.py[0m:12 in construct                           [31m│[0m
 [31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m 17 [0m[2m│   │   [0m                                                               [31m│[0m
-[31m│[0m   [2m 18 [0m[2m│   │   [0m[2m# Introduction to multiple angle identities[0m                    [31m│[0m
-[31m│[0m   [2m 19 [0m[2m│   │   [0mmultiple_angle_intro = Tex([33mr[0m[33m"[0m[33m\[0m[33mtext[0m[33m{[0m[33mNow, let[0m[33m'[0m[33ms explore identiti[0m [31m│[0m
-[31m│[0m [31m❱ [0m 20 [2m│   │   [0mmultiple_angle_intro_2 = [1;4mTex([0m[1;4;33mr[0m[1;4;33m"[0m[1;4;33m\[0m[1;4;33mtext[0m[1;4;33m{[0m[1;4;33mlike } 2[0m[1;4;33m\[0m[1;4;33mtheta [0m[1;4;33m\[0m[1;4;33mtext[0m[1;4;33m{[0m[1;4;33m or [0m [31m│[0m
-[31m│[0m   [2m 21 [0m[2m│   │   [0m                                                               [31m│[0m
-[31m│[0m   [2m 22 [0m[2m│   │   [0m[2m# Double angle identity example[0m                                [31m│[0m
-[31m│[0m   [2m 23 [0m[2m│   │   [0mdouble_angle_title = Tex([33mr[0m[33m"[0m[33m\[0m[33mtext[0m[33m{[0m[33mDouble Angle Identities}[0m[33m"[0m, fo [31m│[0m
+[31m│[0m   [2m  9 [0m[2m│   │   [0m[96mself[0m.wait([94m1[0m)                                                   [31m│[0m
+[31m│[0m   [2m 10 [0m[2m│   │   [0m                                                               [31m│[0m
+[31m│[0m   [2m 11 [0m[2m│   │   [0m[2m# Introduction to tan(2theta)[0m                                  [31m│[0m
+[31m│[0m [31m❱ [0m 12 [2m│   │   [0mintro_text = [1;4mTex([0m[1;4;33mr[0m[1;4;33m"[0m[1;4;33m\[0m[1;4;33mtext[0m[1;4;33m{[0m[1;4;33mLet[0m[1;4;33m'[0m[1;4;33ms derive the identity for } [0m[1;4;33m\[0m[1;4;33mtan([0m [31m│[0m
+[31m│[0m   [2m 13 [0m[2m│   │   [0mintro_text.next_to(title, DOWN, buff=[94m0.5[0m)                      [31m│[0m
+[31m│[0m   [2m 14 [0m[2m│   │   [0m                                                               [31m│[0m
+[31m│[0m   [2m 15 [0m[2m│   │   [0m[2m# Relationship to sine and cosine[0m                              [31m│[0m
 [31m│[0m                                                                              [31m│[0m
 [31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
 [31m│[0m [2m/[0m[1mtex_mobject.py[0m:452 in __init__                                              [31m│[0m
@@ -101,181 +151,35 @@
 [31m│[0m   [2m215 [0m[2m│   │   │   │   [0m[1;4;33mf[0m[1;4;33m"[0m[1;4;33m the log file: [0m[1;4;33m{[0m[1;4mlog_file[0m[1;4;33m}[0m[1;4;33m"[0m[1;4m,[0m                          [31m│[0m
 [31m╰──────────────────────────────────────────────────────────────────────────────╯[0m
 [1;91mValueError: [0mlatex error converting to dvi. See log output above or the log file:
-[35m/tmp/tmpor5dfue9/Tex/[0m[95m4f2e1bee9dc8db3a.log[0m
+[35m/tmp/tmpi4dyv7jp/Tex/[0m[95mf0fbf2e8d572309f.log[0m
 
-2025-11-11 11:08:00,086 ERROR root Thread-38 (process_request_thread) : Error during video generation for scene 1: Manim execution failed. See logs for details.
+2025-11-11 16:50:42,998 ERROR root Thread-80 (process_request_thread) : Error during video generation for scene 3: Manim execution failed. See logs for details.
 Traceback (most recent call last):
   File "/home/user/scene-maker/app/video_generator.py", line 56, in generate_video_for_scene
     raise RuntimeError(f"Manim execution failed. See logs for details.")
 RuntimeError: Manim execution failed. See logs for details.
-2025-11-11 11:08:00,092 INFO werkzeug Thread-38 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:00] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
-2025-11-11 11:08:00,260 INFO root Thread-39 (process_request_thread) : --- Loading Script Detail for script_id: 1 ---
-2025-11-11 11:08:00,260 INFO root Thread-39 (process_request_thread) : Script Title: Multiple angle
-2025-11-11 11:08:00,260 INFO root Thread-39 (process_request_thread) : --- Scenes List ---
-2025-11-11 11:08:00,261 INFO root Thread-39 (process_request_thread) :   Scene 1: ID=1, Title='Introduction to Multiple Angle Identities', Description='This scene introduces the concept of multiple angl...', Has Code=True, Video Path='None'
-2025-11-11 11:08:00,262 INFO root Thread-39 (process_request_thread) :   Scene 2: ID=2, Title='Double Angle Identities for Sine and Cosine', Description='This scene focuses on deriving and applying the do...', Has Code=False, Video Path='None'
-2025-11-11 11:08:00,262 INFO root Thread-39 (process_request_thread) :   Scene 3: ID=3, Title='Double Angle Identity for Tangent', Description='This scene explains the derivation and application...', Has Code=False, Video Path='None'
-2025-11-11 11:08:00,262 INFO root Thread-39 (process_request_thread) :   Scene 4: ID=4, Title='Applications of Double Angle Identities', Description='This scene explores practical applications of doub...', Has Code=False, Video Path='None'
-2025-11-11 11:08:00,262 INFO root Thread-39 (process_request_thread) :   Scene 5: ID=5, Title='Half Angle Identities', Description='This scene introduces the half-angle identities, e...', Has Code=False, Video Path='None'
-2025-11-11 11:08:00,262 INFO root Thread-39 (process_request_thread) :   Scene 6: ID=6, Title='Triple Angle Identities (Optional/Advanced)', Description='This scene delves into the derivation and applicat...', Has Code=False, Video Path='None'
-2025-11-11 11:08:00,262 INFO root Thread-39 (process_request_thread) :   Scene 7: ID=7, Title='Solving Equations with Multiple Angles', Description='This scene focuses on solving trigonometric equati...', Has Code=False, Video Path='None'
-2025-11-11 11:08:00,262 INFO root Thread-39 (process_request_thread) :   Scene 8: ID=8, Title='Review and Practice with Multiple Angle Identities', Description='This concluding scene will summarize the key multi...', Has Code=False, Video Path='None'
-2025-11-11 11:08:00,262 INFO root Thread-39 (process_request_thread) : --- End of Scenes List ---
-2025-11-11 11:08:00,267 INFO werkzeug Thread-39 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:00] "GET /script/1 HTTP/1.1" 200 -
-2025-11-11 11:08:00,444 INFO werkzeug Thread-40 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:00] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-11 11:08:50,253 INFO werkzeug Thread-41 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:50] "[32mPOST /remove_code/1 HTTP/1.1[0m" 302 -
-2025-11-11 11:08:50,405 INFO root Thread-42 (process_request_thread) : --- Loading Script Detail for script_id: 1 ---
-2025-11-11 11:08:50,406 INFO root Thread-42 (process_request_thread) : Script Title: Multiple angle
-2025-11-11 11:08:50,406 INFO root Thread-42 (process_request_thread) : --- Scenes List ---
-2025-11-11 11:08:50,409 INFO root Thread-42 (process_request_thread) :   Scene 1: ID=1, Title='Introduction to Multiple Angle Identities', Description='This scene introduces the concept of multiple angl...', Has Code=False, Video Path='None'
-2025-11-11 11:08:50,410 INFO root Thread-42 (process_request_thread) :   Scene 2: ID=2, Title='Double Angle Identities for Sine and Cosine', Description='This scene focuses on deriving and applying the do...', Has Code=False, Video Path='None'
-2025-11-11 11:08:50,410 INFO root Thread-42 (process_request_thread) :   Scene 3: ID=3, Title='Double Angle Identity for Tangent', Description='This scene explains the derivation and application...', Has Code=False, Video Path='None'
-2025-11-11 11:08:50,410 INFO root Thread-42 (process_request_thread) :   Scene 4: ID=4, Title='Applications of Double Angle Identities', Description='This scene explores practical applications of doub...', Has Code=False, Video Path='None'
-2025-11-11 11:08:50,410 INFO root Thread-42 (process_request_thread) :   Scene 5: ID=5, Title='Half Angle Identities', Description='This scene introduces the half-angle identities, e...', Has Code=False, Video Path='None'
-2025-11-11 11:08:50,410 INFO root Thread-42 (process_request_thread) :   Scene 6: ID=6, Title='Triple Angle Identities (Optional/Advanced)', Description='This scene delves into the derivation and applicat...', Has Code=False, Video Path='None'
-2025-11-11 11:08:50,410 INFO root Thread-42 (process_request_thread) :   Scene 7: ID=7, Title='Solving Equations with Multiple Angles', Description='This scene focuses on solving trigonometric equati...', Has Code=False, Video Path='None'
-2025-11-11 11:08:50,410 INFO root Thread-42 (process_request_thread) :   Scene 8: ID=8, Title='Review and Practice with Multiple Angle Identities', Description='This concluding scene will summarize the key multi...', Has Code=False, Video Path='None'
-2025-11-11 11:08:50,410 INFO root Thread-42 (process_request_thread) : --- End of Scenes List ---
-2025-11-11 11:08:50,419 INFO werkzeug Thread-42 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:50] "GET /script/1 HTTP/1.1" 200 -
-2025-11-11 11:08:50,592 INFO werkzeug Thread-43 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:50] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-11 11:08:55,745 INFO root Thread-44 (process_request_thread) : Code validated successfully. Found scene class: 'MultipleAngleIdentities'.
-2025-11-11 11:08:55,769 INFO werkzeug Thread-44 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:55] "[32mPOST /generate_code/1 HTTP/1.1[0m" 302 -
-2025-11-11 11:08:56,495 INFO root Thread-46 (process_request_thread) : --- Loading Script Detail for script_id: 1 ---
-2025-11-11 11:08:56,496 INFO root Thread-46 (process_request_thread) : Script Title: Multiple angle
-2025-11-11 11:08:56,496 INFO root Thread-46 (process_request_thread) : --- Scenes List ---
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) :   Scene 1: ID=1, Title='Introduction to Multiple Angle Identities', Description='This scene introduces the concept of multiple angl...', Has Code=True, Video Path='None'
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) :   Scene 2: ID=2, Title='Double Angle Identities for Sine and Cosine', Description='This scene focuses on deriving and applying the do...', Has Code=False, Video Path='None'
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) :   Scene 3: ID=3, Title='Double Angle Identity for Tangent', Description='This scene explains the derivation and application...', Has Code=False, Video Path='None'
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) :   Scene 4: ID=4, Title='Applications of Double Angle Identities', Description='This scene explores practical applications of doub...', Has Code=False, Video Path='None'
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) :   Scene 5: ID=5, Title='Half Angle Identities', Description='This scene introduces the half-angle identities, e...', Has Code=False, Video Path='None'
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) :   Scene 6: ID=6, Title='Triple Angle Identities (Optional/Advanced)', Description='This scene delves into the derivation and applicat...', Has Code=False, Video Path='None'
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) :   Scene 7: ID=7, Title='Solving Equations with Multiple Angles', Description='This scene focuses on solving trigonometric equati...', Has Code=False, Video Path='None'
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) :   Scene 8: ID=8, Title='Review and Practice with Multiple Angle Identities', Description='This concluding scene will summarize the key multi...', Has Code=False, Video Path='None'
-2025-11-11 11:08:56,505 INFO root Thread-46 (process_request_thread) : --- End of Scenes List ---
-2025-11-11 11:08:56,516 INFO werkzeug Thread-46 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:56] "GET /script/1 HTTP/1.1" 200 -
-2025-11-11 11:08:56,706 INFO werkzeug Thread-47 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:08:56] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
-2025-11-11 11:08:59,420 INFO root Thread-48 (process_request_thread) : Code validated successfully. Found scene class: 'MultipleAngleIdentities'.
-2025-11-11 11:08:59,425 INFO root Thread-48 (process_request_thread) : Executing Manim... Command: /home/user/scene-maker/.venv/bin/manim /tmp/tmpuyds1163/scene_script_1.py MultipleAngleIdentities -ql --media_dir /tmp/tmpuyds1163
-2025-11-11 11:09:07,040 ERROR root Thread-48 (process_request_thread) : Manim execution failed for scene 1:
-[31m╭─[0m[31m────────────────────[0m[31m [0m[1;31mTraceback [0m[1;2;31m(most recent call last)[0m[31m [0m[31m─────────────────────[0m[31m─╮[0m
-[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/cli/render/[0m[1mc[0m [31m│[0m
-[31m│[0m [1mommands.py[0m:125 in render                                                     [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m122 [0m[2m│   │   │   [0m[94mtry[0m:                                                       [31m│[0m
-[31m│[0m   [2m123 [0m[2m│   │   │   │   [0m[94mwith[0m tempconfig({}):                                   [31m│[0m
-[31m│[0m   [2m124 [0m[2m│   │   │   │   │   [0mscene = SceneClass()                               [31m│[0m
-[31m│[0m [31m❱ [0m125 [2m│   │   │   │   │   [0mscene.render()                                     [31m│[0m
-[31m│[0m   [2m126 [0m[2m│   │   │   [0m[94mexcept[0m [96mException[0m:                                          [31m│[0m
-[31m│[0m   [2m127 [0m[2m│   │   │   │   [0m[1;4merror_console.print_exception()[0m                        [31m│[0m
-[31m│[0m   [2m128 [0m[2m│   │   │   │   [0msys.exit([94m1[0m)                                            [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/scene/[0m[1mscene.[0m [31m│[0m
-[31m│[0m [1mpy[0m:237 in render                                                             [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m 234 [0m[2;33m│   │   [0m[33m"""[0m                                                           [31m│[0m
-[31m│[0m   [2m 235 [0m[2m│   │   [0m[96mself[0m.setup()                                                  [31m│[0m
-[31m│[0m   [2m 236 [0m[2m│   │   [0m[94mtry[0m:                                                          [31m│[0m
-[31m│[0m [31m❱ [0m 237 [2m│   │   │   [0m[96mself[0m.construct()                                          [31m│[0m
-[31m│[0m   [2m 238 [0m[2m│   │   [0m[94mexcept[0m EndSceneEarlyException:                                [31m│[0m
-[31m│[0m   [2m 239 [0m[2m│   │   │   [0m[94mpass[0m                                                      [31m│[0m
-[31m│[0m   [2m 240 [0m[2m│   │   [0m[1;4;94mexcept[0m[1;4m RerunSceneException:[0m                                   [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/tmp/tmpuyds1163/[0m[1mscene_script_1.py[0m:13 in construct                           [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m10 [0m[2m│   │   │   [0m[33mr[0m[33m"[0m[33m\[0m[33mtext[0m[33m{[0m[33mTrigonometric identities are crucial for simplifyin[0m [31m│[0m
-[31m│[0m   [2m11 [0m[2m│   │   │   [0mfont_size=[94m32[0m                                                [31m│[0m
-[31m│[0m   [2m12 [0m[2m│   │   [0m)                                                               [31m│[0m
-[31m│[0m [31m❱ [0m13 [2m│   │   [0mintro_text2 = [1;4mTex([0m                                              [31m│[0m
-[31m│[0m   [2m14 [0m[2m│   │   │   [0m[1;4;33mr[0m[1;4;33m"[0m[1;4;33m\[0m[1;4;33mtext[0m[1;4;33m{[0m[1;4;33mWe[0m[1;4;33m'[0m[1;4;33mll explore identities involving multiples of ang[0m [31m│[0m
-[31m│[0m   [2m15 [0m[2m│   │   │   [0m[1;4mfont_size=[0m[1;4;94m32[0m                                                [31m│[0m
-[31m│[0m   [2m16 [0m[2m│   │   [0m[1;4m)[0m                                                               [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
-[31m│[0m [2m/[0m[1mtex_mobject.py[0m:452 in __init__                                              [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m449 [0m[2m│   [0m[94mdef[0m[90m [0m[92m__init__[0m(                                                      [31m│[0m
-[31m│[0m   [2m450 [0m[2m│   │   [0m[96mself[0m, *tex_strings, arg_separator=[33m"[0m[33m"[0m, tex_environment=[33m"[0m[33mcenter[0m[33m"[0m [31m│[0m
-[31m│[0m   [2m451 [0m[2m│   [0m):                                                                 [31m│[0m
-[31m│[0m [31m❱ [0m452 [2m│   │   [0m[1;4;96msuper[0m[1;4m().[0m[1;4;92m__init__[0m[1;4m([0m                                              [31m│[0m
-[31m│[0m   [2m453 [0m[2m│   │   │   [0m[1;4m*tex_strings,[0m                                              [31m│[0m
-[31m│[0m   [2m454 [0m[2m│   │   │   [0m[1;4marg_separator=arg_separator,[0m                               [31m│[0m
-[31m│[0m   [2m455 [0m[2m│   │   │   [0m[1;4mtex_environment=tex_environment,[0m                           [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
-[31m│[0m [2m/[0m[1mtex_mobject.py[0m:298 in __init__                                              [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m295 [0m[2;33m│   │   │   │   │   │   [0m[33m"""[0m,                                           [31m│[0m
-[31m│[0m   [2m296 [0m[2m│   │   │   │   │   [0m),                                                 [31m│[0m
-[31m│[0m   [2m297 [0m[2m│   │   │   │   [0m)                                                      [31m│[0m
-[31m│[0m [31m❱ [0m298 [2m│   │   │   [0m[1;4;94mraise[0m[1;4m compilation_error[0m                                    [31m│[0m
-[31m│[0m   [2m299 [0m[2m│   │   [0m[96mself[0m.set_color_by_tex_to_color_map([96mself[0m.tex_to_color_map)      [31m│[0m
-[31m│[0m   [2m300 [0m[2m│   │   [0m                                                               [31m│[0m
-[31m│[0m   [2m301 [0m[2m│   │   [0m[94mif[0m [96mself[0m.organize_left_to_right:                                [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
-[31m│[0m [2m/[0m[1mtex_mobject.py[0m:277 in __init__                                              [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m274 [0m[2m│   │   [0m[96mself[0m.brace_notation_split_occurred = [94mFalse[0m                     [31m│[0m
-[31m│[0m   [2m275 [0m[2m│   │   [0m[96mself[0m.tex_strings = [96mself[0m._break_up_tex_strings(tex_strings)     [31m│[0m
-[31m│[0m   [2m276 [0m[2m│   │   [0m[94mtry[0m:                                                           [31m│[0m
-[31m│[0m [31m❱ [0m277 [2m│   │   │   [0m[96msuper[0m().[92m__init__[0m(                                          [31m│[0m
-[31m│[0m   [2m278 [0m[2m│   │   │   │   [0m[96mself[0m.arg_separator.join([96mself[0m.tex_strings),             [31m│[0m
-[31m│[0m   [2m279 [0m[2m│   │   │   │   [0mtex_environment=[96mself[0m.tex_environment,                  [31m│[0m
-[31m│[0m   [2m280 [0m[2m│   │   │   │   [0mtex_template=[96mself[0m.tex_template,                        [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/mobject/text[0m [31m│[0m
-[31m│[0m [2m/[0m[1mtex_mobject.py[0m:80 in __init__                                               [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m 77 [0m[2m│   │   [0m                                                               [31m│[0m
-[31m│[0m   [2m 78 [0m[2m│   │   [0m[94massert[0m [96misinstance[0m(tex_string, [96mstr[0m)                             [31m│[0m
-[31m│[0m   [2m 79 [0m[2m│   │   [0m[96mself[0m.tex_string = tex_string                                   [31m│[0m
-[31m│[0m [31m❱ [0m 80 [2m│   │   [0mfile_name = [1;4mtex_to_svg_file([0m                                   [31m│[0m
-[31m│[0m   [2m 81 [0m[2m│   │   │   [0m[1;4;96mself[0m[1;4m._get_modified_expression(tex_string),[0m                 [31m│[0m
-[31m│[0m   [2m 82 [0m[2m│   │   │   [0m[1;4menvironment=[0m[1;4;96mself[0m[1;4m.tex_environment,[0m                          [31m│[0m
-[31m│[0m   [2m 83 [0m[2m│   │   │   [0m[1;4mtex_template=[0m[1;4;96mself[0m[1;4m.tex_template,[0m                            [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/[0m[1mtex_fi[0m [31m│[0m
-[31m│[0m [1mle_writing.py[0m:65 in tex_to_svg_file                                          [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m 62 [0m[2m│   [0m[94mif[0m svg_file.exists():                                              [31m│[0m
-[31m│[0m   [2m 63 [0m[2m│   │   [0m[94mreturn[0m svg_file                                                [31m│[0m
-[31m│[0m   [2m 64 [0m[2m│   [0m                                                                   [31m│[0m
-[31m│[0m [31m❱ [0m 65 [2m│   [0mdvi_file = [1;4mcompile_tex([0m                                            [31m│[0m
-[31m│[0m   [2m 66 [0m[2m│   │   [0m[1;4mtex_file,[0m                                                      [31m│[0m
-[31m│[0m   [2m 67 [0m[2m│   │   [0m[1;4mtex_template.tex_compiler,[0m                                     [31m│[0m
-[31m│[0m   [2m 68 [0m[2m│   │   [0m[1;4mtex_template.output_format,[0m                                    [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m [2m/home/user/scene-maker/.venv/lib/python3.11/site-packages/manim/utils/[0m[1mtex_fi[0m [31m│[0m
-[31m│[0m [1mle_writing.py[0m:212 in compile_tex                                             [31m│[0m
-[31m│[0m                                                                              [31m│[0m
-[31m│[0m   [2m209 [0m[2m│   │   [0m[94mif[0m cp.returncode != [94m0[0m:                                         [31m│[0m
-[31m│[0m   [2m210 [0m[2m│   │   │   [0mlog_file = tex_file.with_suffix([33m"[0m[33m.log[0m[33m"[0m)                    [31m│[0m
-[31m│[0m   [2m211 [0m[2m│   │   │   [0mprint_all_tex_errors(log_file, tex_compiler, tex_file)     [31m│[0m
-[31m│[0m [31m❱ [0m212 [2m│   │   │   [0m[1;4;94mraise[0m[1;4m [0m[1;4;96mValueError[0m[1;4m([0m                                          [31m│[0m
-[31m│[0m   [2m213 [0m[2m│   │   │   │   [0m[1;4;33mf[0m[1;4;33m"[0m[1;4;33m{[0m[1;4mtex_compiler[0m[1;4;33m}[0m[1;4;33m error converting to[0m[1;4;33m"[0m                  [31m│[0m
-[31m│[0m   [2m214 [0m[2m│   │   │   │   [0m[1;4;33mf[0m[1;4;33m"[0m[1;4;33m [0m[1;4;33m{[0m[1;4moutput_format[[0m[1;4;94m1[0m[1;4m:][0m[1;4;33m}[0m[1;4;33m. See log output above or[0m[1;4;33m"[0m       [31m│[0m
-[31m│[0m   [2m215 [0m[2m│   │   │   │   [0m[1;4;33mf[0m[1;4;33m"[0m[1;4;33m the log file: [0m[1;4;33m{[0m[1;4mlog_file[0m[1;4;33m}[0m[1;4;33m"[0m[1;4m,[0m                          [31m│[0m
-[31m╰──────────────────────────────────────────────────────────────────────────────╯[0m
-[1;91mValueError: [0mlatex error converting to dvi. See log output above or the log file:
-[35m/tmp/tmpuyds1163/Tex/[0m[95m935548d3ad26d1ca.log[0m
-
-2025-11-11 11:09:07,044 ERROR root Thread-48 (process_request_thread) : Error during video generation for scene 1: Manim execution failed. See logs for details.
-Traceback (most recent call last):
-  File "/home/user/scene-maker/app/video_generator.py", line 56, in generate_video_for_scene
-    raise RuntimeError(f"Manim execution failed. See logs for details.")
-RuntimeError: Manim execution failed. See logs for details.
-2025-11-11 11:09:07,054 INFO werkzeug Thread-48 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:09:07] "[32mPOST /generate_video/1 HTTP/1.1[0m" 302 -
-2025-11-11 11:09:07,214 INFO root Thread-49 (process_request_thread) : --- Loading Script Detail for script_id: 1 ---
-2025-11-11 11:09:07,215 INFO root Thread-49 (process_request_thread) : Script Title: Multiple angle
-2025-11-11 11:09:07,216 INFO root Thread-49 (process_request_thread) : --- Scenes List ---
-2025-11-11 11:09:07,220 INFO root Thread-49 (process_request_thread) :   Scene 1: ID=1, Title='Introduction to Multiple Angle Identities', Description='This scene introduces the concept of multiple angl...', Has Code=True, Video Path='None'
-2025-11-11 11:09:07,220 INFO root Thread-49 (process_request_thread) :   Scene 2: ID=2, Title='Double Angle Identities for Sine and Cosine', Description='This scene focuses on deriving and applying the do...', Has Code=False, Video Path='None'
-2025-11-11 11:09:07,220 INFO root Thread-49 (process_request_thread) :   Scene 3: ID=3, Title='Double Angle Identity for Tangent', Description='This scene explains the derivation and application...', Has Code=False, Video Path='None'
-2025-11-11 11:09:07,220 INFO root Thread-49 (process_request_thread) :   Scene 4: ID=4, Title='Applications of Double Angle Identities', Description='This scene explores practical applications of doub...', Has Code=False, Video Path='None'
-2025-11-11 11:09:07,221 INFO root Thread-49 (process_request_thread) :   Scene 5: ID=5, Title='Half Angle Identities', Description='This scene introduces the half-angle identities, e...', Has Code=False, Video Path='None'
-2025-11-11 11:09:07,221 INFO root Thread-49 (process_request_thread) :   Scene 6: ID=6, Title='Triple Angle Identities (Optional/Advanced)', Description='This scene delves into the derivation and applicat...', Has Code=False, Video Path='None'
-2025-11-11 11:09:07,221 INFO root Thread-49 (process_request_thread) :   Scene 7: ID=7, Title='Solving Equations with Multiple Angles', Description='This scene focuses on solving trigonometric equati...', Has Code=False, Video Path='None'
-2025-11-11 11:09:07,221 INFO root Thread-49 (process_request_thread) :   Scene 8: ID=8, Title='Review and Practice with Multiple Angle Identities', Description='This concluding scene will summarize the key multi...', Has Code=False, Video Path='None'
-2025-11-11 11:09:07,221 INFO root Thread-49 (process_request_thread) : --- End of Scenes List ---
-2025-11-11 11:09:07,232 INFO werkzeug Thread-49 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:09:07] "GET /script/1 HTTP/1.1" 200 -
-2025-11-11 11:09:07,404 INFO werkzeug Thread-50 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 11:09:07] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-11 16:50:43,005 INFO werkzeug Thread-80 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:43] "[32mPOST /generate_video/3 HTTP/1.1[0m" 302 -
+2025-11-11 16:50:43,170 INFO root Thread-81 (process_request_thread) : --- Loading Script Detail for script_id: 1 ---
+2025-11-11 16:50:43,170 INFO root Thread-81 (process_request_thread) : Script Title: Multiple angle
+2025-11-11 16:50:43,170 INFO root Thread-81 (process_request_thread) : --- Scenes List ---
+2025-11-11 16:50:43,171 INFO root Thread-81 (process_request_thread) :   Scene 1: ID=1, Title='Introduction to Multiple Angle Identities', Description='This scene introduces the concept of multiple angl...', Has Code=True, Video Path='videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4'
+2025-11-11 16:50:43,172 INFO root Thread-81 (process_request_thread) :   Scene 2: ID=2, Title='Double Angle Identities for Sine and Cosine', Description='This scene focuses on deriving and applying the do...', Has Code=True, Video Path='None'
+2025-11-11 16:50:43,172 INFO root Thread-81 (process_request_thread) :   Scene 3: ID=3, Title='Double Angle Identity for Tangent', Description='This scene explains the derivation and application...', Has Code=True, Video Path='None'
+2025-11-11 16:50:43,172 INFO root Thread-81 (process_request_thread) :   Scene 4: ID=4, Title='Applications of Double Angle Identities', Description='This scene explores practical applications of doub...', Has Code=False, Video Path='None'
+2025-11-11 16:50:43,172 INFO root Thread-81 (process_request_thread) :   Scene 5: ID=5, Title='Half Angle Identities', Description='This scene introduces the half-angle identities, e...', Has Code=False, Video Path='None'
+2025-11-11 16:50:43,172 INFO root Thread-81 (process_request_thread) :   Scene 6: ID=6, Title='Triple Angle Identities (Optional/Advanced)', Description='This scene delves into the derivation and applicat...', Has Code=False, Video Path='None'
+2025-11-11 16:50:43,172 INFO root Thread-81 (process_request_thread) :   Scene 7: ID=7, Title='Solving Equations with Multiple Angles', Description='This scene focuses on solving trigonometric equati...', Has Code=False, Video Path='None'
+2025-11-11 16:50:43,172 INFO root Thread-81 (process_request_thread) :   Scene 8: ID=8, Title='Review and Practice with Multiple Angle Identities', Description='This concluding scene will summarize the key multi...', Has Code=False, Video Path='None'
+2025-11-11 16:50:43,172 INFO root Thread-81 (process_request_thread) : --- End of Scenes List ---
+2025-11-11 16:50:43,176 INFO werkzeug Thread-81 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:43] "GET /script/1 HTTP/1.1" 200 -
+2025-11-11 16:50:43,359 INFO werkzeug Thread-82 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:43] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:50:43,369 INFO werkzeug Thread-83 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:43] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -
+2025-11-11 16:50:43,675 INFO werkzeug Thread-84 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:43] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:50:44,090 INFO werkzeug Thread-85 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:44] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:50:44,244 INFO werkzeug Thread-86 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:50:44] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:51:40,808 INFO werkzeug Thread-87 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:51:40] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:51:41,113 INFO werkzeug Thread-88 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:51:41] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:51:41,659 INFO werkzeug Thread-89 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:51:41] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:51:42,531 INFO werkzeug Thread-90 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:51:42] "[35m[1mGET /static/videos/scene_1_4766817e7e064f78898ad42f5705eb05.mp4 HTTP/1.1[0m" 206 -
+2025-11-11 16:51:44,762 INFO werkzeug Thread-91 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:51:44] "GET /scripts HTTP/1.1" 200 -
+2025-11-11 16:51:44,951 INFO werkzeug Thread-92 (process_request_thread) : 127.0.0.1 - - [11/Nov/2025 16:51:44] "[36mGET /static/css/dashboard.css HTTP/1.1[0m" 304 -

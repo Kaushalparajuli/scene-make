@@ -187,10 +187,11 @@ def generate_code(scene_id):
 
 3.  **Class Structure:** Create ONE class inheriting from `manim.Scene` with a `construct(self)` method.
 
-4.  **ALWAYS USE TEX FOR ALL TEXT (CRITICAL):**
+4.  **TEX, LATEX, AND TEXT HANDLING (CRITICAL):**
     *   Do NOT use the `Text` object. It is broken in this environment.
     *   **ALWAYS use `Tex(...)` or `MathTex(...)` for ALL text.**
     *   For plain text, wrap it in `\\text{{...}}`. Example: `Tex(r"\\text{{My Title}}")`.
+    *   **ESCAPE APOSTROPHES:** When using an apostrophe (like in "we'll" or "it's"), you MUST escape it for LaTeX by using a backslash. Example: `Tex(r"\\text{{We\'ll explore...}}")`.
     *   For math, use standard LaTeX. Example: `MathTex(r"a^2 + b^2 = c^2")`.
     *   NEVER use the `font` parameter. You can use `font_size`.
 
@@ -212,9 +213,11 @@ class MandatoryFitToScreenScene(Scene):
         title = Tex(r"\text{{Important Equations}}", font_size=42)
         eq1 = MathTex(r"E = mc^2", font_size=38)
         desc = Tex(r"\text{{A fundamental principle.}}", font_size=32)
+        # Note the escaped apostrophe here
+        apostrophe_example = Tex(r"\text{{We\'ll learn more.}}", font_size=32)
 
         # 2. Group all elements
-        content_group = VGroup(title, eq1, desc).arrange(DOWN, buff=0.4)
+        content_group = VGroup(title, eq1, desc, apostrophe_example).arrange(DOWN, buff=0.4)
 
         # 3. Scale the group to fit the screen height (MANDATORY)
         content_group.scale_to_fit_height(config.frame_height - 2)

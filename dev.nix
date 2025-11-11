@@ -12,7 +12,7 @@
     pkgs.pkg-config 
     pkgs.ffmpeg
     pkgs.stdenv.cc.cc.lib
-    pkgs.libstdcxx5
+    pkgs.gcc.lib
     pkgs.texlive.combined.scheme-full
   ];
   idx = {

@@ -173,65 +173,101 @@ def generate_code(scene_id):
     scene = Scene.query.get_or_404(scene_id)
     
     gemini_model = os.getenv("GEMINI_MODEL")
+    gemini_api_key = os.getenv("GEMINI_API_KEY")
 
-    prompt = f"""You are an expert Manim script generator. Your task is to generate a single, complete, and syntactically correct Python script for a Manim animation based on a scene description.
+    if not gemini_api_key or "YOUR_API_KEY" in gemini_api_key or not gemini_model:
+        flash('Please set your GEMINI_API_KEY and GEMINI_MODEL in the .env file.', 'danger')
+        return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
 
-**Scene Description:**
-'{scene.description}'
+    prompt = f"""Generate a complete, executable Manim Python script for the following scene:
 
-**CRITICAL RULES FOR CODE GENERATION:**
+**Scene:** {scene.description}
 
-1.  **Single File Output:** The output MUST be a single block of Python code with NO markdown or explanations.
+**CRITICAL LATEX SYNTAX RULES (MUST FOLLOW EXACTLY):**
 
-2.  **Imports:** ALWAYS start with `from manim import *`.
+**1. Text vs Math - NO MIXING:**
+- Plain text: `Tex(r"\\text{{Hello World}}")`  
+- Math symbols: `MathTex(r"\\sin(\\theta)")`
+- NEVER mix: `Tex(r"\\sin(\\theta)")` ← THIS BREAKS
+- NEVER use Text() object - it's broken
 
-3.  **Class Structure:** Create ONE class inheriting from `manim.Scene` with a `construct(self)` method.
+**2. Mathematical Functions (Use MathTex ONLY):**
+- Trigonometric: `MathTex(r"\\sin(x)")`, `MathTex(r"\\cos(x)")`, `MathTex(r"\\tan(x)")`
+- Greek letters: `MathTex(r"\\theta")`, `MathTex(r"\\alpha")`, `MathTex(r"\\beta")`
+- Fractions: `MathTex(r"\\frac{{a}}{{b}}")`
+- Exponents: `MathTex(r"x^{{2}}")`
+- Subscripts: `MathTex(r"x_{{1}}")`
 
-4.  **TEX, LATEX, AND TEXT HANDLING (CRITICAL):**
-    *   Do NOT use the `Text` object. It is broken in this environment.
-    *   **ALWAYS use `Tex(...)` or `MathTex(...)` for ALL text.**
-    *   For plain text, wrap it in `\\text{{...}}`. Example: `Tex(r"\\text{{My Title}}")`.
-    *   **ESCAPE APOSTROPHES:** When using an apostrophe (like in "we'll" or "it's"), you MUST escape it for LaTeX by using a backslash. Example: `Tex(r"\\text{{We\'ll explore...}}")`.
-    *   For math, use standard LaTeX. Example: `MathTex(r"a^2 + b^2 = c^2")`.
-    *   NEVER use the `font` parameter. You can use `font_size`.
+**3. Text Content (Use Tex with \\text{{}}):**
+- Titles: `Tex(r"\\text{{Introduction to Trigonometry}}")`
+- Descriptions: `Tex(r"\\text{{This shows the relationship}}")`
+- Apostrophes: `Tex(r"\\text{{We\\'ll learn about}}")`
 
-5.  **FIT ALL CONTENT ON SCREEN (NON-NEGOTIABLE):**
-    *   **Step 1: Group ALL Mobjects:** After creating all your visual elements (Tex, MathTex, shapes, etc.), group them into a single `VGroup`.
-    *   **Step 2: Scale to Fit Height:** Immediately after creating the group, you MUST scale it to fit the screen's height. Use `.scale_to_fit_height(config.frame_height - 2)`.
-    *   **Step 3: Center the Group:** After scaling, you MUST center the group on the screen using `.move_to(ORIGIN)`.
-    *   This three-step process is mandatory for every scene to prevent overflow.
-
-6.  **Animation:** Animate the final, scaled, and centered `VGroup` using `Write`, `FadeIn`, etc.
-
-**MANDATORY WORKFLOW EXAMPLE:**
+**4. Code Structure:**
 ```python
 from manim import *
 
-class MandatoryFitToScreenScene(Scene):
+class GeneratedScene(Scene):
     def construct(self):
-        # 1. Create all visual elements
-        title = Tex(r"\text{{Important Equations}}", font_size=42)
-        eq1 = MathTex(r"E = mc^2", font_size=38)
-        desc = Tex(r"\text{{A fundamental principle.}}", font_size=32)
-        # Note the escaped apostrophe here
-        apostrophe_example = Tex(r"\text{{We\'ll learn more.}}", font_size=32)
-
-        # 2. Group all elements
-        content_group = VGroup(title, eq1, desc, apostrophe_example).arrange(DOWN, buff=0.4)
-
-        # 3. Scale the group to fit the screen height (MANDATORY)
-        content_group.scale_to_fit_height(config.frame_height - 2)
-
-        # 4. Center the group (MANDATORY)
+        # Create elements (SEPARATE text and math)
+        title = Tex(r"\\text{{Scene Title}}", font_size=48)
+        equation = MathTex(r"\\sin^2(\\theta) + \\cos^2(\\theta) = 1", font_size=36)
+        description = Tex(r"\\text{{Mathematical explanation}}", font_size=28)
+        
+        # Group with generous spacing to prevent overlap
+        content_group = VGroup(title, equation, description)
+        content_group.arrange(DOWN, buff=1.0)  # Large buffer
+        
+        # Scale to fit screen
+        content_group.scale_to_fit_height(config.frame_height - 3)
         content_group.move_to(ORIGIN)
-
-        # 5. Animate the final group
+        
+        # Animate
         self.play(Write(content_group))
         self.wait(3)
 ```
 
-**OUTPUT FORMAT:** Provide ONLY the raw Python code, ready to execute with Manim.
-"""
+**5. MANDATORY VALIDATION RULES:**
+- ✓ Use MathTex for ANY mathematical content (sin, cos, Greek letters, equations)
+- ✓ Use Tex with \\text{{}} for plain text only
+- ✓ Double backslashes in all LaTeX: \\sin, \\theta, \\text
+- ✓ Double braces for LaTeX arguments: {{content}}
+- ✓ Raw strings with r"" prefix
+- ✓ Generous spacing (buff=1.0 minimum)
+- ✓ Scale after arranging: scale_to_fit_height(config.frame_height - 3)
+
+**6. COMMON LATEX ERRORS TO AVOID:**
+- ❌ `Tex(r"\\sin(\\theta)")` → ✅ `MathTex(r"\\sin(\\theta)")`
+- ❌ `MathTex(r"\\text{{Hello}}")` → ✅ `Tex(r"\\text{{Hello}}")`
+- ❌ `Tex(r"\sin(\theta)")` → ✅ `MathTex(r"\\sin(\\theta)")`
+- ❌ Single braces {{content}} → ✅ Double braces {{content}}
+
+**7. SCENE REQUIREMENTS:**
+- Start with: `from manim import *`
+- Class name: `GeneratedScene` 
+- Method: `construct(self)`
+- Include proper wait times
+- ONLY raw Python code output
+
+**TEMPLATE FOR MATHEMATICAL CONTENT:**
+```python
+from manim import *
+
+class GeneratedScene(Scene):
+    def construct(self):
+        title = Tex(r"\\text{{Multiple Angle Identities}}", font_size=44)
+        formula1 = MathTex(r"\\sin(2\\theta) = 2\\sin(\\theta)\\cos(\\theta)", font_size=32)
+        formula2 = MathTex(r"\\cos(2\\theta) = \\cos^2(\\theta) - \\sin^2(\\theta)", font_size=32)
+        
+        content = VGroup(title, formula1, formula2).arrange(DOWN, buff=1.2)
+        content.scale_to_fit_height(config.frame_height - 3)
+        content.move_to(ORIGIN)
+        
+        self.play(Write(content))
+        self.wait(4)
+```
+
+Generate the script now - ensure ZERO LaTeX compilation errors:"""
     
     try:
         model = genai.GenerativeModel(gemini_model)
@@ -250,7 +286,7 @@ class MandatoryFitToScreenScene(Scene):
 
     return redirect(url_for('script_bp.script_detail', script_id=scene.script_id))
 
-@script_bp.route('/generate_video/<int:scene_id>', methods=['POST'])
+@script_bp.route('/generate_video/<int:scene_id>', methods=['GET', 'POST'])
 @login_required
 def generate_video(scene_id):
     scene = Scene.query.get_or_404(scene_id)

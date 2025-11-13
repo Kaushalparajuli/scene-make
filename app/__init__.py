@@ -4,6 +4,8 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 from flask_migrate import Migrate
 import os
+import google.generativeai as genai
+import logging
 
 db = SQLAlchemy()
 login_manager = LoginManager()
@@ -18,6 +20,23 @@ def create_app():
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.config['SESSION_COOKIE_SAMESITE'] = 'None'
     app.config['SESSION_COOKIE_SECURE'] = True
+
+    # Logging Configuration
+    logging.basicConfig(filename='flask.log', 
+                        level=logging.INFO,
+                        format=f'%(asctime)s %(levelname)s %(name)s %(threadName)s : %(message)s')
+
+
+    # Configure Gemini API
+    gemini_api_key = os.getenv("GEMINI_API_KEY")
+    if gemini_api_key and "YOUR_API_KEY" not in gemini_api_key:
+        try:
+            genai.configure(api_key=gemini_api_key)
+            logging.info("Gemini API key configured successfully.")
+        except Exception as e:
+            logging.error(f"Error configuring Gemini API: {e}")
+    else:
+        logging.warning("GEMINI_API_KEY is not set or is a placeholder.")
 
     db.init_app(app)
     login_manager.init_app(app)

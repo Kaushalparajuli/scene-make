@@ -38,6 +38,7 @@ def generate_video_for_scene(scene_id):
                 temp_script_path,
                 scene_class_name,
                 "-qh",  # Use -qh for high quality (1080p, 60fps)
+                "-n",   # Don't open a window
                 "--media_dir", temp_media_dir,
             ]
             
